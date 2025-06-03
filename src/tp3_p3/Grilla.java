@@ -30,6 +30,22 @@ public class Grilla {
 		return grilla;
 	}
 	
+	public int darElemento (int fila, int col) {
+		return matriz[fila][col];
+	}
+	
+	
+	public void mostrarMatriz() {
+		if (matriz == null){
+			return;
+		}
+		for (int i = 0; i < n; i++) {
+			for (int j = 0; j < m; j++) {
+				System.out.print(matriz[i][j] + " ");
+	        }
+	        System.out.println();
+		}
+	}
 	
 	
 	
