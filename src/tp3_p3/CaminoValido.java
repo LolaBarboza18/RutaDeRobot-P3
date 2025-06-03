@@ -31,15 +31,8 @@ public class CaminoValido {
 		
 		buscarSinPoda(0, 0, 0, new ArrayList<>());
 		
-		if (caminosEncontrados == 0) {
-			long fin = System.nanoTime();
-			long tiempoTotal = (fin - inicio) / 1_000_000;
-            System.out.println("No se encontró ningún camino válido.");
-        }
-		long fin = System.nanoTime();
-		long tiempoTotal = (fin - inicio) / 1_000_000;
-		System.out.println("Llamadas recursivas (sin poda): " + llamadasRecursivas);
-		System.out.println("Caminos válidos encontrados (sin poda): " + caminosEncontrados);
+		System.out.println("Encontrar caminos sin poda: Resultados");
+		verificacionDeBusqueda(inicio);
 	} 
 	
 	private void buscarSinPoda(int i, int j, int suma, List<int[]> camino) {
@@ -71,17 +64,20 @@ public class CaminoValido {
 		caminosValidos.clear();
 		
 		buscarConPoda(0, 0, 0, 0, new ArrayList<>());
-		
-		if (caminosEncontrados == 0) {
+		System.out.println("Encontrar caminos con poda: Resultados");
+		verificacionDeBusqueda(inicio);
+	}
+
+	private void verificacionDeBusqueda(long inicio) {
 		long fin = System.nanoTime();
-		long tiempoTotal = (fin - inicio) / 1_000_000;
-			
+		long tiempoTotal = (fin - inicio);
+		System.out.println("El tiempo  total fue de " + tiempoTotal + " nanosegundos");
+		if (caminosEncontrados == 0) {
             System.out.println("No se encontró ningún camino válido.");
         }
-		long fin = System.nanoTime();
-		long tiempoTotal = (fin - inicio) / 1_000_000;
-		System.out.println("Llamadas recursivas (con poda): " + llamadasRecursivas);
-		System.out.println("Caminos válidos encontrados (con poda): " + caminosEncontrados);
+
+		System.out.println("Llamadas recursivas: " + llamadasRecursivas);
+		System.out.println("Caminos válidos encontrados: " + caminosEncontrados);
 	}
 	
 	private void buscarConPoda(int i, int j, Integer suma, int pasos, List<int[]> camino) {
