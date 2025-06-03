@@ -11,6 +11,7 @@ public class CaminoValido {
 	private List<List<int[]>> caminosValidos;
 	private int n;
 	private int m;
+	private long tiempoTotal;
 
 	
 	public  CaminoValido (Grilla g){
@@ -70,8 +71,9 @@ public class CaminoValido {
 
 	private void verificacionDeBusqueda(long inicio) {
 		long fin = System.nanoTime();
-		long tiempoTotal = (fin - inicio);
+		this.tiempoTotal = (fin - inicio);
 		System.out.println("El tiempo  total fue de " + tiempoTotal + " nanosegundos");
+	
 		if (caminosEncontrados == 0) {
             System.out.println("No se encontró ningún camino válido.");
         }
@@ -94,6 +96,7 @@ public class CaminoValido {
 		if ((pasosRestantes + suma) % 2 != 0) return;
 
 		if (i == n - 1 && j == m - 1) {
+
 			if (suma == 0) {
 				caminosEncontrados++;
 				caminosValidos.add(new ArrayList<>(camino));
@@ -146,14 +149,14 @@ public class CaminoValido {
 	Integer[][] grilla = {
             {1, -1, 1, 1},
             {-1, 1, -1, 1},
-            {1, -1, 1, -1}
+            {1, -1, -1, -1}
         };
 	
 	Grilla g = new Grilla (grilla);
 	
 	
 	CaminoValido c = new CaminoValido(g);
-	c.encontrarCaminosConPoda();
+	c.encontrarCaminosSinPoda();
 	c.mostrarCaminosGuardados();
 	}
 }
