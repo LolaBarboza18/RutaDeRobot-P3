@@ -143,7 +143,7 @@ public class PanelResultados extends JPanel implements Observer {
 	        testTotales = new JLabel("Pruebas ejecutadas: 0");
 	        mejorTiempo = new JLabel("Mejor tiempo: N/A");
 	        peorTiempo = new JLabel("Peor tiempo: N/A");
-//	        tiempoPromedio = new JLabel("Tiempo promedio: N/A");
+	        tiempoPromedio = new JLabel("Tiempo promedio: N/A");
 	        
 	        gbc.gridx = 0; gbc.gridy = 0;
 	        estadisticas.add(testTotales, gbc);
@@ -152,8 +152,8 @@ public class PanelResultados extends JPanel implements Observer {
 	        
 	        gbc.gridx = 0; gbc.gridy = 1;
 	        estadisticas.add(peorTiempo, gbc);
-//	        gbc.gridx = 1;
-//	        estadisticas.add(tiempoPromedio, gbc);
+	        gbc.gridx = 1;
+	        estadisticas.add(tiempoPromedio, gbc);
 	    }
 	    
 	    private void panelLayout() {
@@ -361,11 +361,12 @@ public class PanelResultados extends JPanel implements Observer {
 	        
 	        Long pTiempo= Math.max(tSpoda,tPoda );
 	        Long mTiempo= Math.min(tSpoda,tPoda );
-//	        String cantPruebas = Integer.toString(pEjecutadas);
+
 	        
 	        testTotales.setText("Pruebas ejecutadas: " + contFila);
             mejorTiempo.setText("Mejor tiempo: " + mTiempo + " ms");
             peorTiempo.setText("Peor tiempo: " + pTiempo + " ms");
+            tiempoPromedio.setText("Tiempo promedio: " + (pTiempo + mTiempo)/2 + " ms");
 	     
 	    }
 	    

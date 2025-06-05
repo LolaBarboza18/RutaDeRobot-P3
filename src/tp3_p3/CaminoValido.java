@@ -178,7 +178,7 @@ public class CaminoValido {
 	
 	
 	
-//	public static void main(String[] args) {	
+	public static void main(String[] args) {	
 //	Integer[][] grilla = {
 //            {1, -1, 1, 1},
 //            {-1, 1, -1, 1},
@@ -186,10 +186,10 @@ public class CaminoValido {
 //        };
 //	
 //	Grilla g = new Grilla (grilla);
-//	
-//	
-//	CaminoValido c = new CaminoValido(g);
-//	c.encontrarCaminosSinPoda();
-//	c.mostrarCaminosGuardados();
-//	}
+	
+		Grilla g = new Grilla (3,4);
+	CaminoValido c = new CaminoValido(g);
+	c.encontrarCaminosSinPoda();
+	c.mostrarCaminosGuardados();
+	}
 }

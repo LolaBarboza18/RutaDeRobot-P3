@@ -7,6 +7,7 @@ import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 public class Grilla {
 	
@@ -20,14 +21,18 @@ public class Grilla {
 		this.matriz = grilla ;
 	}
 	
-	public Integer[][] getMatriz(){
-		Integer[][] grilla = new Integer [n][m];
-		for (int fila = 0; fila < n; fila++) {
-			for (int colum = 0;  colum< m; colum ++) {
-				grilla [fila][colum]= matriz[fila][colum];		
+	public Grilla (int fila, int col) {
+		this.matriz = new Integer [fila][col];
+		Random rand = new Random();
+		for (int f = 0; f < matriz.length; f++) {
+			for (int c = 0; c < matriz[0].length; c++) {
+				this.matriz[f][c]= rand.nextBoolean() ? 1 : -1 ;
 			}
 		}
-		return grilla;
+	}
+	
+	public Integer[][] getMatriz(){
+		return matriz.clone();
 	}
 	
 	public int darElemento (int fila, int col) {
