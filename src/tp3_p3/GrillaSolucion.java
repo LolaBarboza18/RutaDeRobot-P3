@@ -7,13 +7,12 @@ public class GrillaSolucion {
 	
 	private CaminoValido camino;
 	private boolean [][] solucion;
-	private int nroSolucion;
+	private int nroSolucion = 1;
 	
 	
-	public GrillaSolucion (CaminoValido c, Grilla g, int sol) {
+	public GrillaSolucion (CaminoValido c, Grilla g) {
 		this.camino = c;
 		this.solucion= new boolean [g.getMatriz().length][g.getMatriz()[0].length];
-		this.nroSolucion = sol;
 	}
 	
 	public void mostrarSolucion() {
