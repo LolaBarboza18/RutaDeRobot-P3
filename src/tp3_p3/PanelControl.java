@@ -5,7 +5,7 @@ import javax.swing.border.TitledBorder;
 import java.awt.*;
 import java.awt.event.ActionListener;
 
-public class PanelControl extends JPanel {
+public class PanelControl extends JPanel implements Observer{
 
 	private JButton ejecutarFuerzaBruta;
     private JButton ejecutarConPoda;
@@ -20,25 +20,28 @@ public class PanelControl extends JPanel {
     private JLabel caminoValido;
     
     private PanelEstado panelEstado;
+    
+    private Grilla grilla;
+    private CaminoValido caminoOptimo;
 
-	/**
-	 * Create the application.
-	 */
-	public PanelControl() {
-		initialize();
+
+	public PanelControl(Grilla g, CaminoValido camino) {
+		initialize(g, camino);
 		panelLayout();
         setupEventHandlers();
 	}
 
-	/**
-	 * Initialize the contents of the frame.
-	 */
-	private void initialize() {
+
+	private void initialize(Grilla g, CaminoValido camino) {
 		setBorder(BorderFactory.createTitledBorder(
 	            BorderFactory.createEtchedBorder(), 
 	            "Panel de Control", 
 	            TitledBorder.CENTER, 
 	            TitledBorder.TOP));
+		
+		this.grilla = g;
+		this.caminoOptimo = camino;
+	    caminoOptimo.agregarObserver(this);
 
 		ejecutarFuerzaBruta = new JButton("Ejecutar Fuerza Bruta");
 		ejecutarFuerzaBruta.setPreferredSize(new Dimension(180, 30));
@@ -58,13 +61,13 @@ public class PanelControl extends JPanel {
 		resultadosDetalles = new JCheckBox("Resultados detallados", false);
 		opcionesComparacion = new JCheckBox("Comparar métodos", true);
 
-		infoGrilla = new JLabel("Grilla: 4x4 (16 celdas)" // se actualiza con metodo
-				);
+		infoGrilla = new JLabel();
+		actualizarInfoGrilla();
 		infoGrilla.setFont(new Font("Arial", Font.BOLD, 12));
 	        
 		caminoValido = new JLabel("Estado: Sin ejecutar");
 		caminoValido.setFont(new Font("Arial", Font.ITALIC, 11));
-	        
+ 
 	}
 	
 	 public void setPanelEstado(PanelEstado panelEstado) {
@@ -137,13 +140,20 @@ public class PanelControl extends JPanel {
     	ejecutarFuerzaBruta.addActionListener(e -> {
             setBotones(false);
             panelEstado.setEstatus("Ejecutando fuerza bruta...");
-            //lógica de fuerza bruta
+            
+            caminoOptimo.encontrarCaminosSinPoda();
+            caminoOptimo.encontrarCaminosConPoda();
+         
+         
+            
         });
         
         ejecutarConPoda.addActionListener(e -> {
             setBotones(false);
             panelEstado.setEstatus("Ejecutando con poda...");
-            //lógica con podas
+          
+                caminoOptimo.encontrarCaminosConPoda();
+                
         });
         
         limpiarResultados.addActionListener(e -> {
@@ -162,17 +172,11 @@ public class PanelControl extends JPanel {
  
     }
     
-    public void actualizarInfoGrilla(int f, int c) {
-        infoGrilla.setText(String.format("Grilla: %dx%d (%d celdas)", f, c, f * c));
+    public void actualizarInfoGrilla() {
+    	int filas= grilla.getMatriz().length;
+		int col= grilla.getMatriz()[0].length;
+        infoGrilla.setText(String.format("Grilla: %dx%d (%d celdas)", filas, col, filas * col));
         
-        int totalPasos = f + c - 1;
-        if (totalPasos % 2 == 0) {
-            caminoValido.setText("Estado: Posible encontrar camino válido");
-            caminoValido.setForeground(new Color(0, 120, 0));
-        } else {
-        	caminoValido.setText("Estado: Imposible (número impar de pasos)");
-        	caminoValido.setForeground(Color.RED);
-        }
     }
     
     public void setEstadoEjecucion(String estado) {
@@ -180,15 +184,19 @@ public class PanelControl extends JPanel {
     	caminoValido.setForeground(Color.BLUE);
     }
     
-    public void setCaminoValidoEncontrado(boolean encontrado) {
-        if (encontrado) {
-        	caminoValido.setText("Estado: Camino válido encontrado");
-        	caminoValido.setForeground(new Color(0, 120, 0));
-        } else {
-        	caminoValido.setText("Estado: No se encontró camino válido");
-        	caminoValido.setForeground(Color.RED);
-        }
-    }
+    
+	@Override
+	public void actualizar(CaminoValido cv) {
+		
+		if (cv.getCaminosEncontrados()>0) {
+		caminoValido.setText("Estado: Camino válido encontrado");
+    	caminoValido.setForeground(new Color(0, 120, 0));
+		} else{ 
+			caminoValido.setText("Estado: No se encontró camino válido");
+			caminoValido.setForeground(Color.RED);
+		}
+		
+	}
     
     //getters 
     public boolean estaActivadoMostrarCamino() {
@@ -202,5 +210,7 @@ public class PanelControl extends JPanel {
     public boolean estaActivadoCompararMetodos() {
     	 return opcionesComparacion.isSelected();
     }
+
+
     
 }

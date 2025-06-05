@@ -8,7 +8,7 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
-public class PanelResultados extends JPanel {
+public class PanelResultados extends JPanel implements Observer {
 
 	private JTable resultados;
     private DefaultTableModel tablaModelo;
@@ -29,13 +29,18 @@ public class PanelResultados extends JPanel {
     
     private JTabbedPane pestañas;
     
+    private Grilla grilla;
+    private CaminoValido caminoOptimo;
+    
 
 
 	/**
 	 * Create the application.
+	 * @param camino 
+	 * @param g 
 	 */
-	public PanelResultados() {
-		initialize();
+	public PanelResultados(Grilla g, CaminoValido camino) {
+		initialize(g, camino);
         panelLayout();
         setupEventHandlers();
 	}
@@ -43,7 +48,7 @@ public class PanelResultados extends JPanel {
 	/**
 	 * Initialize the contents of the frame.
 	 */
-	private void initialize() {
+	private void initialize(Grilla g, CaminoValido camino) {
 		setBorder(BorderFactory.createTitledBorder(
 	            BorderFactory.createEtchedBorder(), 
 	            "Resultados", 
@@ -122,6 +127,9 @@ public class PanelResultados extends JPanel {
 	        limpiarTabla.setPreferredSize(new Dimension(120, 30));
 	        
 	        pestañas = new JTabbedPane();
+	        grilla = g;
+			caminoOptimo = camino;
+		    caminoOptimo.agregarObserver(this); 
 	}
 
 	 private void crearPanelEstadisticas() {
@@ -135,7 +143,7 @@ public class PanelResultados extends JPanel {
 	        testTotales = new JLabel("Pruebas ejecutadas: 0");
 	        mejorTiempo = new JLabel("Mejor tiempo: N/A");
 	        peorTiempo = new JLabel("Peor tiempo: N/A");
-	        tiempoPromedio = new JLabel("Tiempo promedio: N/A");
+//	        tiempoPromedio = new JLabel("Tiempo promedio: N/A");
 	        
 	        gbc.gridx = 0; gbc.gridy = 0;
 	        estadisticas.add(testTotales, gbc);
@@ -144,8 +152,8 @@ public class PanelResultados extends JPanel {
 	        
 	        gbc.gridx = 0; gbc.gridy = 1;
 	        estadisticas.add(peorTiempo, gbc);
-	        gbc.gridx = 1;
-	        estadisticas.add(tiempoPromedio, gbc);
+//	        gbc.gridx = 1;
+//	        estadisticas.add(tiempoPromedio, gbc);
 	    }
 	    
 	    private void panelLayout() {
@@ -243,10 +251,10 @@ public class PanelResultados extends JPanel {
 	        };
 	        
 	        tablaModelo.addRow(datosFila);
-	        actualizarEstadisticas();
+//	        actualizarEstadisticas();
 	    }
 	    
-	    public void agregarResultadoFuerzaBruta(String tamanoGrilla, long tiempoEjec, int caminosExplorados, boolean caminoEncontrado) {
+	    public void agregarResultadoFuerzaBruta(String tamanoGrilla, long tiempoEjec, int caminosExplorados) {
 	        Object[] datosFila = {
 	            tamanoGrilla,
 	            tiempoEjec,
@@ -257,47 +265,48 @@ public class PanelResultados extends JPanel {
 	        };
 	        
 	        tablaModelo.addRow(datosFila);
-	        actualizarEstadisticas();
+//	        actualizarEstadisticas();
 	    }
 	    
 	    public void limpiarResultados() {
 	        tablaModelo.setRowCount(0);
 	        detalles.setText("");
-	        actualizarEstadisticas();
+	        reiniciarEstadisticas();
 	    }
 	    
-	    private void actualizarEstadisticas() {
+	    private void reiniciarEstadisticas() {
 	        int contFila = tablaModelo.getRowCount();
 	        testTotales.setText("Pruebas ejecutadas: " + contFila);
 	        
 	        if (contFila == 0) {
 	            mejorTiempo.setText("Mejor tiempo: N/A");
 	            peorTiempo.setText("Peor tiempo: N/A");
-	            tiempoPromedio.setText("Tiempo promedio: N/A");
+
 	            return;
 	        }
 	        
-	        long tiempoMin = Long.MAX_VALUE;
-	        long tiempoMax = 0;
-	        long tiempoTotal = 0;
-	        int tiemposValidos = 0;
+//	        long tiempoMin = 0;
+//	        long tiempoMax = 0;
+//	        long tiempoTotal = 0;
+	
 	        
-	        for (int i = 0; i < contFila; i++) {
-	            Object tiempo = tablaModelo.getValueAt(i, 2); 
-	            if (tiempo instanceof Long) {
-	                long time = (Long) tiempo;
-	                tiempoMin = Math.min(tiempoMin, time);
-	                tiempoMax = Math.max(tiempoMax, time);
-	                tiempoTotal += time;
-	                tiemposValidos++;
-	            }
-	        }
+//	        for (int i = 0; i < contFila; i++) {
+//	            Object tiempo = tablaModelo.getValueAt(i, 2); 
+//	            if (tiempo instanceof Long) {
+//	                long time = (Long) tiempo;
+//	                tiempoMin = Math.min(tiempoMin, time);
+//	                tiempoMax = Math.max(tiempoMax, time);
+//	                tiempoTotal += time;
+//	                tiemposValidos++;
+//	            }
+//	        }
 	        
-	        if (tiemposValidos > 0) {
-	            mejorTiempo.setText("Mejor tiempo: " + tiempoMin + " ms");
-	            peorTiempo.setText("Peor tiempo: " + tiempoMax + " ms");
-	            tiempoPromedio.setText("Tiempo promedio: " + (tiempoTotal / tiemposValidos) + " ms");
-	        }
+	       
+//	            mejorTiempo.setText("Mejor tiempo: " + tiempoMin + " ms");
+//	            peorTiempo.setText("Peor tiempo: " + tiempoMax + " ms");
+//	            tiempoPromedio.setText("Tiempo promedio: " + (tiempoTotal / tiemposValidos) + " ms");
+	        
+	        
 	    }
 	    
 	    private void exportarResultados() {
@@ -342,4 +351,40 @@ public class PanelResultados extends JPanel {
 	    public void appendTextoDetalles(String texto) {
 	        detalles.append(texto);
 	    }
+
+	    
+	    
+	    private void actualizarPanelEstadisticas(int pEjecutadas, long tPoda, long tSpoda) {
+
+	    	int contFila = tablaModelo.getRowCount();
+	        
+	        
+	        Long pTiempo= Math.max(tSpoda,tPoda );
+	        Long mTiempo= Math.min(tSpoda,tPoda );
+//	        String cantPruebas = Integer.toString(pEjecutadas);
+	        
+	        testTotales.setText("Pruebas ejecutadas: " + contFila);
+            mejorTiempo.setText("Mejor tiempo: " + mTiempo + " ms");
+            peorTiempo.setText("Peor tiempo: " + pTiempo + " ms");
+	     
+	    }
+	    
+	    
+	    
+		@Override
+		public void actualizar(CaminoValido cv) {
+		    int filas = grilla.getMatriz().length;
+		    int cols = grilla.getMatriz()[0].length;
+		    String tamanioGrilla = filas + "x" + cols;
+
+		    long tiempoSinPoda = cv.getTiempoTotal();
+		    long tiempoConPoda = cv.getTiempoTotalPoda();
+		    int caminosSinPoda = cv.getCaminosEncontrados();
+		    int caminosConPoda = cv.getCaminosEncontrados();
+		    int pEjecutadas = cv.getLlamadasRecursivas();
+		    
+		    agregarResultado(tamanioGrilla, tiempoSinPoda, tiempoConPoda, caminosSinPoda, caminosConPoda);
+		    actualizarPanelEstadisticas(pEjecutadas,tiempoConPoda, tiempoSinPoda);
+		    
+}
 }

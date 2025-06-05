@@ -8,22 +8,32 @@ public class CaminoValido {
 	private Grilla grilla;
 	private int caminosEncontrados;
 	private int llamadasRecursivas;
+	private int llamadasRecursivasPoda;
 	private List<List<int[]>> caminosValidos;
 	private int n;
 	private int m;
 	private long tiempoTotal;
+	private long tiempoTotalPoda;
+	private ArrayList <Observer> observers;
 
 	
 	public  CaminoValido (Grilla g){
 		this.caminosEncontrados = 0;
 		this.llamadasRecursivas = 0;
+		this.llamadasRecursivasPoda = 0;
 		this.caminosValidos = new ArrayList<>();
 		this.grilla= g; 
 		this.n= g.getMatriz().length;
 		this.m= g.getMatriz()[0].length;
+		observers = new ArrayList <Observer>();
+		
 		
 	}
-		  
+		
+	public void agregarObserver(Observer obs)
+	{
+		this.observers.add(obs);
+	}
 	public void encontrarCaminosSinPoda() {
 		long inicio = System.nanoTime();
 		llamadasRecursivas = 0;
@@ -31,9 +41,11 @@ public class CaminoValido {
 		caminosValidos.clear();
 		
 		buscarSinPoda(0, 0, 0, new ArrayList<>());
-		
+		tiempoTotal= calculoTiempo(inicio);
 		System.out.println("Encontrar caminos sin poda: Resultados");
-		verificacionDeBusqueda(inicio);
+		verificacionDeBusqueda();	
+		System.out.println("El tiempo  total fue de " + tiempoTotal + " nanosegundos");
+		avisarObserver();
 	} 
 	
 	private void buscarSinPoda(int i, int j, int suma, List<int[]> camino) {
@@ -65,25 +77,33 @@ public class CaminoValido {
 		caminosValidos.clear();
 		
 		buscarConPoda(0, 0, 0, 0, new ArrayList<>());
+		tiempoTotalPoda= calculoTiempo(inicio);
 		System.out.println("Encontrar caminos con poda: Resultados");
-		verificacionDeBusqueda(inicio);
+		
+		verificacionDeBusqueda();	
+		System.out.println("El tiempo  total fue de " + tiempoTotalPoda + " nanosegundos");
+		avisarObserver();
 	}
 
-	private void verificacionDeBusqueda(long inicio) {
-		long fin = System.nanoTime();
-		this.tiempoTotal = (fin - inicio);
-		System.out.println("El tiempo  total fue de " + tiempoTotal + " nanosegundos");
-	
+	private void verificacionDeBusqueda() {
 		if (caminosEncontrados == 0) {
-            System.out.println("No se encontró ningún camino válido.");
+			throw new IllegalArgumentException("No se ha podido encontrar un camino.");
         }
 
 		System.out.println("Llamadas recursivas: " + llamadasRecursivas);
+		System.out.println("Llamadas recursivas con poda: " + llamadasRecursivasPoda);
 		System.out.println("Caminos válidos encontrados: " + caminosEncontrados);
+		
+	}
+
+	private long calculoTiempo(long inicio) {
+		long fin = System.nanoTime();
+		long Total = (fin - inicio);
+		return Total;
 	}
 	
 	private void buscarConPoda(int i, int j, Integer suma, int pasos, List<int[]> camino) {
-		llamadasRecursivas++;
+		llamadasRecursivasPoda++;
 		suma+=grilla.darElemento(i,j);
 		camino.add(new int[] {i, j});
 		pasos++;
@@ -127,36 +147,49 @@ public class CaminoValido {
 		ArrayList<int[]> soluciones = new ArrayList<>(caminosValidos.get(i));
 
 		return soluciones;
-	}
+	} 
+	
 	
 
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	public static void main(String[] args) {	
-	Integer[][] grilla = {
-            {1, -1, 1, 1},
-            {-1, 1, -1, 1},
-            {1, -1, -1, -1}
-        };
-	
-	Grilla g = new Grilla (grilla);
-	
-	
-	CaminoValido c = new CaminoValido(g);
-	c.encontrarCaminosSinPoda();
-	c.mostrarCaminosGuardados();
+	public void avisarObserver() {
+		for (Observer obs : observers) {
+			obs.actualizar(this);
+		}
 	}
+	
+	public int getCaminosEncontrados() {
+		return this.caminosEncontrados;
+	}
+	
+	public int getLlamadasRecursivas() {
+		return this.llamadasRecursivas;
+	}
+	
+	public long getTiempoTotal() {
+		return this.tiempoTotal;
+	}
+	public long getTiempoTotalPoda() {
+		return this.tiempoTotalPoda;
+	}
+	
+	
+	
+	
+	
+	
+	
+//	public static void main(String[] args) {	
+//	Integer[][] grilla = {
+//            {1, -1, 1, 1},
+//            {-1, 1, -1, 1},
+//            {1, -1, -1, -1}
+//        };
+//	
+//	Grilla g = new Grilla (grilla);
+//	
+//	
+//	CaminoValido c = new CaminoValido(g);
+//	c.encontrarCaminosSinPoda();
+//	c.mostrarCaminosGuardados();
+//	}
 }
