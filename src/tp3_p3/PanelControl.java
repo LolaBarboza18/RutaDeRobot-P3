@@ -121,9 +121,21 @@ public class PanelControl extends JPanel implements Observer{
         infoPanel.setBorder(BorderFactory.createTitledBorder("Información"));
         infoPanel.add(infoGrilla);
         infoPanel.add(caminoValido);
+        cargarGrilla.addActionListener(e -> cargarGrillaDeArchivo());
         return infoPanel;
     }
-    
+    //--
+    private void cargarGrillaDeArchivo() {
+        JFileChooser seleccionaArchivo = new JFileChooser();
+        seleccionaArchivo.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
+            "Archivos de texto (*.txt)", "txt"));
+        
+        if (seleccionaArchivo.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
+            String archivo = seleccionaArchivo.getSelectedFile().getAbsolutePath();
+            panelEstado.setEstatus("Cargando archivo: " + archivo);
+        }
+    }
+    //--
     private JPanel crearPanelOpciones() {
         JPanel panelOpciones = new JPanel(new GridLayout(3, 1, 0, 2));
         panelOpciones.setBorder(BorderFactory.createTitledBorder("Opciones"));
