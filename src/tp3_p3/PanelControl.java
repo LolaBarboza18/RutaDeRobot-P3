@@ -7,8 +7,8 @@ import java.awt.event.ActionListener;
 
 public class PanelControl extends JPanel implements Observer{
 
-	private JButton ejecutarFuerzaBruta;
-    private JButton ejecutarConPoda;
+	private JButton ejecutarAlgoritmos; //ex "ejecutarFuerzaBruta"
+//    private JButton ejecutarConPoda;
     private JButton limpiarResultados;
     private JButton cargarGrilla;
     
@@ -43,13 +43,13 @@ public class PanelControl extends JPanel implements Observer{
 		this.caminoOptimo = camino;
 	    caminoOptimo.agregarObserver(this);
 
-		ejecutarFuerzaBruta = new JButton("Ejecutar Fuerza Bruta");
-		ejecutarFuerzaBruta.setPreferredSize(new Dimension(180, 30));
-		ejecutarFuerzaBruta.setToolTipText("Ejecuta el algoritmo de fuerza bruta sin poda");
+		ejecutarAlgoritmos = new JButton("Ejecutar Algoritmos");
+		ejecutarAlgoritmos.setPreferredSize(new Dimension(180, 30));
+		ejecutarAlgoritmos.setToolTipText("Ejecuta el algoritmo de fuerza bruta sin poda");
 	        
-		ejecutarConPoda = new JButton("Ejecutar con Poda");
-		ejecutarConPoda.setPreferredSize(new Dimension(180, 30));
-		ejecutarConPoda.setToolTipText("Ejecuta el algoritmo con estrategias de poda");
+//		ejecutarConPoda = new JButton("Ejecutar con Poda");
+//		ejecutarConPoda.setPreferredSize(new Dimension(180, 30));
+//		ejecutarConPoda.setToolTipText("Ejecuta el algoritmo con estrategias de poda");
 
 		limpiarResultados = new JButton("Limpiar Resultados");
 		limpiarResultados.setPreferredSize(new Dimension(180, 30));
@@ -98,10 +98,10 @@ public class PanelControl extends JPanel implements Observer{
         
         gbc.gridwidth = 2;
         gbc.gridx = 0; gbc.gridy = 3;
-        panelPrincipal.add(ejecutarFuerzaBruta, gbc);
+        panelPrincipal.add(ejecutarAlgoritmos, gbc);
         
-        gbc.gridy = 4;
-        panelPrincipal.add(ejecutarConPoda, gbc);
+//        gbc.gridy = 4;
+//        panelPrincipal.add(ejecutarConPoda, gbc);
         
         gbc.gridy = 5;
         panelPrincipal.add(crearPanelOpciones(), gbc);
@@ -137,8 +137,8 @@ public class PanelControl extends JPanel implements Observer{
         // los event handlers se conectan con la lógica de negocio
         // por ahora dejo todo vacio :9
         
-    	ejecutarFuerzaBruta.addActionListener(e -> {
-            setBotones(false);
+    	ejecutarAlgoritmos.addActionListener(e -> {
+            //setBotones(false); 		//ESTO ES PARA QUE SE HABILITE SIEMPRE
             panelEstado.setEstatus("Ejecutando fuerza bruta...");
             
             caminoOptimo.encontrarCaminosSinPoda();
@@ -148,13 +148,13 @@ public class PanelControl extends JPanel implements Observer{
             
         });
         
-        ejecutarConPoda.addActionListener(e -> {
-            setBotones(false);
-            panelEstado.setEstatus("Ejecutando con poda...");
-          
-                caminoOptimo.encontrarCaminosConPoda();
-                
-        });
+//        ejecutarConPoda.addActionListener(e -> {
+//            setBotones(false);
+//            panelEstado.setEstatus("Ejecutando con poda...");
+//          
+//                caminoOptimo.encontrarCaminosConPoda();
+//                
+//        });
         
         limpiarResultados.addActionListener(e -> {
             //limpiar resultados
@@ -166,8 +166,8 @@ public class PanelControl extends JPanel implements Observer{
     }
     
     public void setBotones(boolean enabled) {
-        ejecutarFuerzaBruta.setEnabled(enabled);
-        ejecutarConPoda.setEnabled(enabled);
+        ejecutarAlgoritmos.setEnabled(enabled);
+//        ejecutarConPoda.setEnabled(enabled);
         cargarGrilla.setEnabled(enabled);
  
     }
