@@ -140,35 +140,6 @@ public class Vista extends JFrame {
 	        setJMenuBar(menu);
 	    }
 	    
-	    
-	    private void cargarGrillaDeArchivo() {
-	        JFileChooser seleccionaArchivo = new JFileChooser();
-	        seleccionaArchivo.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
-	            "Archivos de texto (*.txt)", "txt"));
-	        
-	        if (seleccionaArchivo.showOpenDialog(this) == JFileChooser.APPROVE_OPTION) {
-	            String archivo = seleccionaArchivo.getSelectedFile().getAbsolutePath();
-	            try {
-	                Grilla nuevaGrilla = new Grilla(archivo);
-	                this.g = nuevaGrilla;
-	                this.caminoOptimo = new CaminoValido(nuevaGrilla);
-	                grilla.actualizarGrilla(nuevaGrilla);
-	                panelDeControl.actualizarGrilla(nuevaGrilla);
-
-	                panelEstado.setEstatus("Archivo cargado exitosamente: " + archivo);
-	                
-	                // para ver
-	                System.out.println("Grilla cargada desde archivo:");
-	                System.out.println("Dimensiones: " + nuevaGrilla.getMatriz().length + "x" + nuevaGrilla.getMatriz()[0].length);
-	                
-	            } catch (Exception e) {
-	                String mensaje = "Error al cargar el archivo: " + e.getMessage();
-	                System.err.println(mensaje);
-	                JOptionPane.showMessageDialog(this, mensaje, "Error", JOptionPane.ERROR_MESSAGE);
-	            }
-	        }
-	    }
-	    
 	    private void guardarResultados() {
 	        JFileChooser archivoEscoge = new JFileChooser();
 	        archivoEscoge .setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(

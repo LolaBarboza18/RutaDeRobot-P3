@@ -177,6 +177,9 @@ public class PanelControl extends JPanel implements Observer{
                     panelGrilla.actualizarGrilla(nuevaGrilla);
                 }
                 
+                if (panelResultados != null) {
+                    panelResultados.actualizarGrilla(nuevaGrilla);
+                }
                 // visualizacion debug
                 System.out.println("Grilla cargada correctamente:");
                 System.out.println("Dimensiones: " + nuevaGrilla.getMatriz().length + "x" + nuevaGrilla.getMatriz()[0].length);
@@ -275,6 +278,9 @@ public class PanelControl extends JPanel implements Observer{
             
             if (panelGrilla != null) {
                 panelGrilla.actualizarGrilla(nuevaGrilla);
+            }
+            if (panelResultados != null) {
+                panelResultados.actualizarGrilla(nuevaGrilla);
             }
             
             actualizarInfoGrilla();

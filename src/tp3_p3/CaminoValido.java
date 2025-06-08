@@ -171,10 +171,7 @@ public class CaminoValido {
 	public long getTiempoTotalPoda() {
 		return this.tiempoTotalPoda;
 	}
-	
-	
-	
-	
+
 	
 	
 	

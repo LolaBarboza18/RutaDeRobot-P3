@@ -368,7 +368,9 @@ public class PanelResultados extends JPanel implements Observer {
 	     
 	    }
 	    
-	    
+	    public void actualizarGrilla(Grilla nuevaGrilla) {
+	        this.grilla = nuevaGrilla;
+	    }
 	    
 		@Override
 		public void actualizar(CaminoValido cv) {
