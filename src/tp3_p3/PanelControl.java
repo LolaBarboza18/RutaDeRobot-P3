@@ -72,7 +72,7 @@ public class PanelControl extends JPanel implements Observer{
  
 	}
 	
-	 public void setPanelEstado(PanelEstado panelEstado) {
+	public void setPanelEstado(PanelEstado panelEstado) {
 	        this.panelEstado = panelEstado;
 	    }
 	 
@@ -127,7 +127,7 @@ public class PanelControl extends JPanel implements Observer{
         return infoPanel;
     }
     
-    private void cargarGrillaDeArchivo() {
+    public void cargarGrillaDeArchivo() {
         JFileChooser seleccionaArchivo = new JFileChooser();
         seleccionaArchivo.setFileFilter(new javax.swing.filechooser.FileNameExtensionFilter(
             "Archivos de texto (*.txt)", "txt"));
@@ -189,7 +189,6 @@ public class PanelControl extends JPanel implements Observer{
             }
         });
         
-        cargarGrilla.addActionListener(e -> cargarGrillaDeArchivo());
         generarGrillaAleatoria.addActionListener(e -> crearGrillaAleatoria());
     }
     
