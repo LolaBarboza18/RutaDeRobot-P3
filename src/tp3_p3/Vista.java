@@ -79,10 +79,12 @@ public class Vista extends JFrame {
 	 private void conectarPaneles() {
 	        panelDeControl.setPanelEstado(panelEstado);
 	        panelDeControl.setPanelGrilla(grilla);
+	        panelDeControl.setPanelResultados(panelResultados);
 	        
 	        // debug para verificar la conexión inicial
 	        System.out.println("PanelGrilla inicializado: " + (grilla != null));
 	        System.out.println("PanelControl inicializado: " + (panelDeControl != null));
+	        
 	    }
 
 	 private void pantallaLayout() {
