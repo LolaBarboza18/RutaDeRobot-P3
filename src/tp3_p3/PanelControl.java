@@ -172,9 +172,14 @@ public class PanelControl extends JPanel implements Observer{
             try {
                 Grilla nuevaGrilla = new Grilla(archivo);
                 this.grilla = nuevaGrilla;
+                this.caminoOptimo = new CaminoValido(nuevaGrilla);
+                caminoOptimo.agregarObserver(panelGrilla);
+                caminoOptimo.agregarObserver(this);
+                caminoOptimo.agregarObserver(panelResultados);
+                
                 
                 if (panelGrilla != null) {
-                    panelGrilla.actualizarGrilla(nuevaGrilla);
+                    panelGrilla.actualizarGrilla(nuevaGrilla, caminoOptimo);
                 }
                 
                 if (panelResultados != null) {
@@ -275,9 +280,12 @@ public class PanelControl extends JPanel implements Observer{
             
             Grilla nuevaGrilla = new Grilla(filas, cols);
             this.grilla = nuevaGrilla;
-            
+            this.caminoOptimo = new CaminoValido(nuevaGrilla);
+            caminoOptimo.agregarObserver(panelGrilla);
+            caminoOptimo.agregarObserver(this);
+            caminoOptimo.agregarObserver(panelResultados);
             if (panelGrilla != null) {
-                panelGrilla.actualizarGrilla(nuevaGrilla);
+                panelGrilla.actualizarGrilla(nuevaGrilla, caminoOptimo);
             }
             if (panelResultados != null) {
                 panelResultados.actualizarGrilla(nuevaGrilla);

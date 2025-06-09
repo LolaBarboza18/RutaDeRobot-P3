@@ -149,7 +149,14 @@ public class CaminoValido {
 		return soluciones;
 	} 
 	
-	
+	public GrillaSolucion darSolucion (int i) {
+		if (caminosValidos == null) {
+			throw new IllegalArgumentException("No se ha podido encontrar un camino por lo que no hay una solucion valida");
+		}
+			
+		GrillaSolucion g = new GrillaSolucion(this, grilla);
+		return g;
+	}
 
 	public void avisarObserver() {
 		for (Observer obs : observers) {

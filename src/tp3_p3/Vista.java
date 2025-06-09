@@ -55,12 +55,15 @@ public class Vista extends JFrame {
 		grilla = new PanelGrilla();
 		Integer[][] gr = {{-1, +1}};
 		g = new Grilla(gr);
-		grilla.actualizarGrilla(g);
-		caminoOptimo = new CaminoValido(g);
 		
+		caminoOptimo = new CaminoValido(g);
+		grilla.actualizarGrilla (g, caminoOptimo);
         panelDeControl = new PanelControl(g,caminoOptimo);
         panelResultados = new PanelResultados(g,caminoOptimo);
         panelEstado = new PanelEstado();
+        caminoOptimo.agregarObserver(grilla);
+        caminoOptimo.agregarObserver(panelDeControl);
+        caminoOptimo.agregarObserver(panelResultados);
         principal = new JPanel(new BorderLayout());
         panelIzquierdo = new JPanel(new BorderLayout());
         panelDerecho = new JPanel(new BorderLayout());
