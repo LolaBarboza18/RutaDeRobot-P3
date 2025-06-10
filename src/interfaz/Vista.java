@@ -2,8 +2,8 @@ package interfaz;
 
 import javax.swing.*;
 
-import tp3_p3.CaminoValido;
-import tp3_p3.Grilla;
+//import logica.CaminoValido;
+//import logica.Grilla;
 
 import java.awt.*;
 import java.net.URL;
@@ -20,8 +20,8 @@ public class Vista extends JFrame {
     private JPanel panelIzquierdo;
     private JPanel panelDerecho;
     
-    private Grilla g;
-    private CaminoValido caminoOptimo;
+//    private Grilla g;
+//    private CaminoValido caminoOptimo;
 	/**
 	 * Launch the application.
 	 */

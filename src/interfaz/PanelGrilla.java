@@ -6,21 +6,21 @@ import javax.swing.*;
 import java.awt.*;
 import javax.swing.border.TitledBorder;
 
-import tp3_p3.CaminoValido;
-import tp3_p3.Grilla;
-import tp3_p3.GrillaSolucion;
-import tp3_p3.Observer;
+import logica.CaminoValido;
+import logica.Grilla;
+import logica.GrillaSolucion;
+import logica.Observer;
 
 import java.util.List;
 
 public class PanelGrilla extends JPanel implements Observer {
 
-//	private Grilla grilla;
+
 	private CaminoValido camino;
 	private Integer[][] matrizGrilla;
 	private int filas;
 	private int columnas;
-//	private List<Point> caminoActual;
+
 	private Graphics2D g2d;
 
 	private int tamanoCelda = 40;
@@ -183,7 +183,7 @@ public class PanelGrilla extends JPanel implements Observer {
 	    }
 	    
 	    
-	    public void actualizar(CaminoValido cv) {
+	    public void actualizar() {
 	    	solucion = camino.darSolucion();
 	    	repaint();
 	    }

@@ -3,9 +3,9 @@ package interfaz;
 import javax.swing.*;
 import javax.swing.border.TitledBorder;
 
-import tp3_p3.CaminoValido;
-import tp3_p3.Grilla;
-import tp3_p3.Observer;
+import logica.CaminoValido;
+import logica.Grilla;
+import logica.Observer;
 
 import java.awt.*;
 import java.awt.event.ActionListener;
@@ -177,7 +177,7 @@ public class PanelControl extends JPanel implements Observer{
                 this.grilla = nuevaGrilla;
                 this.caminoOptimo = new CaminoValido(nuevaGrilla);
 
-
+                panelResultados.setCaminoOptimo(caminoOptimo);
                 caminoOptimo.agregarObserver(panelGrilla);
                 caminoOptimo.agregarObserver(this);
                 caminoOptimo.agregarObserver(panelResultados);
@@ -284,6 +284,8 @@ public class PanelControl extends JPanel implements Observer{
             Grilla nuevaGrilla = new Grilla(filas, cols);
             this.grilla = nuevaGrilla;
             this.caminoOptimo = new CaminoValido(nuevaGrilla);
+            
+            panelResultados.setCaminoOptimo(caminoOptimo);
 
             caminoOptimo.agregarObserver(panelGrilla);
             caminoOptimo.agregarObserver(this);
@@ -331,7 +333,7 @@ public class PanelControl extends JPanel implements Observer{
     
     
 	@Override
-	public void actualizar(CaminoValido cv) {
+	public void actualizar() {
 		if (caminoOptimo.getCaminosEncontrados()>0) {
 		caminoValido.setText("Estado: Camino válido encontrado");
     	caminoValido.setForeground(new Color(0, 120, 0));

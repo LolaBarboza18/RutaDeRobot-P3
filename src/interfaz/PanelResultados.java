@@ -5,9 +5,9 @@ import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
 
-import tp3_p3.CaminoValido;
-import tp3_p3.Grilla;
-import tp3_p3.Observer;
+import logica.CaminoValido;
+import logica.Grilla;
+import logica.Observer;
 
 import java.awt.*;
 import java.awt.event.MouseAdapter;
@@ -383,23 +383,17 @@ public class PanelResultados extends JPanel implements Observer {
 	    
 	    
 		@Override
-		public void actualizar(CaminoValido cv) {
+		public void actualizar() {
 		    int filas = grilla.getMatriz().length;
 		    int cols = grilla.getMatriz()[0].length;
 		    String tamanioGrilla = filas + "x" + cols;
 
-		    long tiempoSinPoda = cv.getTiempoTotal();
-		    long tiempoConPoda = cv.getTiempoTotalPoda();
-//<<<<<<< HEAD:src/tp3_p3/PanelResultados.java
-//		    int caminosRecursivos = cv.getCaminosEncontrados();
-//		    int llamadasRecursivasPoda = cv.getLlamadasRecursivasPoda();
-//		    int llamadasRecursivas = cv.getLlamadasRecursivas();		    
-//		    agregarResultado(tamanioGrilla, tiempoSinPoda, tiempoConPoda, llamadasRecursivasPoda, llamadasRecursivas, caminosRecursivos);
-//		    actualizarPanelEstadisticas(tiempoConPoda, tiempoSinPoda);
-//=======
-		    int caminosEntontados = cv.getCaminosEncontradosPoda();
-		    int llamadasRecursivas = cv.getLlamadasRecursivas();
-		    int llamadasRecursivasPoda = cv.getLlamadasRecursivasPoda();
+		    long tiempoSinPoda = caminoOptimo.getTiempoTotal();
+		    long tiempoConPoda = caminoOptimo.getTiempoTotalPoda();
+
+		    int caminosEntontados = caminoOptimo.getCaminosEncontradosPoda();
+		    int llamadasRecursivas = caminoOptimo.getLlamadasRecursivas();
+		    int llamadasRecursivasPoda = caminoOptimo.getLlamadasRecursivasPoda();
 		    
 		    agregarResultado(tamanioGrilla, tiempoSinPoda, tiempoConPoda, caminosEntontados, llamadasRecursivas, llamadasRecursivasPoda);
 		    actualizarPanelEstadisticas(tiempoConPoda, tiempoSinPoda);

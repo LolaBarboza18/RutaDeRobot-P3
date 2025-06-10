@@ -1,4 +1,4 @@
-package tp3_p3;
+package logica;
 
 import static org.junit.Assert.*;
 

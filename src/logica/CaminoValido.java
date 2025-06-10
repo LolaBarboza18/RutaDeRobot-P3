@@ -1,4 +1,4 @@
-package tp3_p3;
+package logica;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -158,7 +158,7 @@ public class CaminoValido {
 
 	public void avisarObserver() {
 		for (Observer obs : observers) {
-			obs.actualizar(this);
+			obs.actualizar();
 		}
 	}
 	
