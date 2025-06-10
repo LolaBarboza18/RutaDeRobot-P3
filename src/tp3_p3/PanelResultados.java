@@ -372,9 +372,6 @@ public class PanelResultados extends JPanel implements Observer {
 	     
 	    }
 	    
-//	    public void actualizarGrilla(Grilla nuevaGrilla) {
-//	        this.grilla = nuevaGrilla;
-//	    }
 	    
 		@Override
 		public void actualizar(CaminoValido cv) {
@@ -390,10 +387,8 @@ public class PanelResultados extends JPanel implements Observer {
 		    
 		    agregarResultado(tamanioGrilla, tiempoSinPoda, tiempoConPoda, caminosSinPoda, caminosConPoda);
 		    actualizarPanelEstadisticas(pEjecutadas,tiempoConPoda, tiempoSinPoda);
-		    
-//		    if (mostrarDetalles) {
 	            mostrarUltimaEjecucion();
-//	        }
+
 		    
 }
 }

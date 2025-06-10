@@ -6,7 +6,6 @@ import java.util.List;
 public class CaminoValido {
 	
 	private Grilla grilla;
-	private int caminosEncontradosPoda;
 	private int caminosEncontrados;
 	private int llamadasRecursivas;
 	private int llamadasRecursivasPoda;
@@ -19,10 +18,6 @@ public class CaminoValido {
 
 	
 	public  CaminoValido (Grilla g){
-//		this.caminosEncontrados = 0;
-//		this.caminosEncontradosPoda = 0;
-//		this.llamadasRecursivas = 0;
-//		this.llamadasRecursivasPoda = 0;
 		this.caminosValidos = new ArrayList<>();
 		this.grilla= g; 
 		this.n= g.getMatriz().length;
@@ -44,9 +39,7 @@ public class CaminoValido {
 		
 		buscarSinPoda(0, 0, 0, new ArrayList<>());
 		tiempoTotal= calculoTiempo(inicio);
-		System.out.println("Encontrar caminos sin poda: Resultados");
 		verificacionDeBusqueda();	
-		System.out.println("El tiempo  total fue de " + tiempoTotal + " nanosegundos");
 		avisarObserver();
 	} 
 	
@@ -75,15 +68,12 @@ public class CaminoValido {
 	public void encontrarCaminosConPoda() {
 		long inicio = System.nanoTime();
 		llamadasRecursivasPoda = 0;
-		caminosEncontradosPoda = 0;
+		caminosEncontrados = 0;
 		caminosValidos.clear();
 		
 		buscarConPoda(0, 0, 0, 0, new ArrayList<>());
-		tiempoTotalPoda= calculoTiempo(inicio);
-		System.out.println("Encontrar caminos con poda: Resultados");
-		
+		tiempoTotalPoda= calculoTiempo(inicio);		
 		verificacionDeBusqueda();	
-		System.out.println("El tiempo  total fue de " + tiempoTotalPoda + " nanosegundos");
 		avisarObserver();
 	}
 
@@ -91,11 +81,6 @@ public class CaminoValido {
 		if (caminosEncontrados == 0) {
 			throw new IllegalArgumentException("No se ha podido encontrar un camino.");
         }
-
-		System.out.println("Llamadas recursivas: " + llamadasRecursivas);
-		System.out.println("Llamadas recursivas con poda: " + llamadasRecursivasPoda);
-		System.out.println("Caminos válidos encontrados: " + caminosEncontrados);
-		
 	}
 
 	private long calculoTiempo(long inicio) {
@@ -120,7 +105,7 @@ public class CaminoValido {
 		if (i == n - 1 && j == m - 1) {
 
 			if (suma == 0) {
-				caminosEncontradosPoda++;
+				caminosEncontrados++;
 				caminosValidos.add(new ArrayList<>(camino));
 			}
 			return;
@@ -188,20 +173,4 @@ public class CaminoValido {
 	}
 
 	
-	
-	
-	public static void main(String[] args) {	
-//	Integer[][] grilla = {
-//            {1, -1, 1, 1},
-//            {-1, 1, -1, 1},
-//            {1, -1, -1, -1}
-//        };
-//	
-//	Grilla g = new Grilla (grilla);
-	
-		Grilla g = new Grilla (3,4);
-	CaminoValido c = new CaminoValido(g);
-	c.encontrarCaminosSinPoda();
-	c.mostrarCaminosGuardados();
-	}
 }
