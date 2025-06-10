@@ -13,6 +13,14 @@ import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 
+import org.jfree.chart.ChartFactory;
+import org.jfree.chart.ChartPanel;
+import org.jfree.chart.JFreeChart;
+import org.jfree.chart.plot.CategoryPlot;
+import org.jfree.chart.plot.PlotOrientation;
+import org.jfree.chart.renderer.category.BarRenderer;
+import org.jfree.data.category.DefaultCategoryDataset;
+
 public class PanelResultados extends JPanel implements Observer {
 
 	private JTable resultados;
@@ -330,10 +338,44 @@ public class PanelResultados extends JPanel implements Observer {
 	            return;
 	        }
 	        
-	        //gráfico con JFreeChart, pendiente
-	        JOptionPane.showMessageDialog(this,
-	            "hay que usar jfreechart para mostrar tiempos de ejecucion :]",
-	            "Información", JOptionPane.INFORMATION_MESSAGE);
+	        DefaultCategoryDataset dataset = new DefaultCategoryDataset();
+	        
+	        for (int i = 0; i < tablaModelo.getRowCount(); i++) {
+	            String grilla = (String) tablaModelo.getValueAt(i, 0);
+	            Long tiempoSinPoda = (Long) tablaModelo.getValueAt(i, 1);
+	            Long tiempoConPoda = (Long) tablaModelo.getValueAt(i, 2);
+	            
+	            dataset.addValue(tiempoSinPoda, "Sin Poda", grilla);
+	            dataset.addValue(tiempoConPoda, "Con Poda", grilla);
+	        }
+	        
+	        JFreeChart chart = ChartFactory.createBarChart(
+	                "Comparación de Tiempos de Ejecución", // título
+	                "Tamaño de Grilla",                    // etiqueta eje x
+	                "Tiempo (ms)",                         // etiqueta eje y
+	                dataset,
+	                PlotOrientation.VERTICAL,
+	                true,                                  // incluir leyenda
+	                true,                                  // incluir tooltips
+	                false                                  // incluir URLs
+	            );
+	        
+	        CategoryPlot plot = (CategoryPlot) chart.getPlot();
+	        BarRenderer renderer = (BarRenderer) plot.getRenderer();
+	        
+
+	        renderer.setSeriesPaint(0, new Color(79, 129, 189)); // azul para sin poda
+	        renderer.setSeriesPaint(1, new Color(192, 80, 77));  // rojo para con poda
+
+	        ChartPanel chartPanel = new ChartPanel(chart);
+	        chartPanel.setPreferredSize(new Dimension(800, 500));
+
+	        JFrame frame = new JFrame("Gráfico de Resultados");
+	        frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+	        frame.add(chartPanel);
+	        frame.pack();
+	        frame.setLocationRelativeTo(null);
+	        frame.setVisible(true);
 	    }
 	    
 	    //getters 
