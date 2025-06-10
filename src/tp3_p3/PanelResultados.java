@@ -135,9 +135,6 @@ public class PanelResultados extends JPanel implements Observer {
 	        limpiarTabla.setPreferredSize(new Dimension(120, 30));
 	        
 	        pestañas = new JTabbedPane();
-//	        grilla = g;
-//			caminoOptimo = camino;
-//		    caminoOptimo.agregarObserver(this); 
 	}
 	
 	public void setMostrarDetalles(boolean mostrar) {
@@ -279,21 +276,21 @@ public class PanelResultados extends JPanel implements Observer {
 	        };
 	        
 	        tablaModelo.addRow(datosFila);
-//	        actualizarEstadisticas();
+
 	    }
 	    
-	    public void agregarResultadoFuerzaBruta(String tamanoGrilla, long tiempoEjec, int caminosExplorados) {
-	        Object[] datosFila = {
-	            tamanoGrilla,
-	            tiempoEjec,
-	            "N/A",
-	            caminosExplorados,
-	            "N/A",
-	            0.0
-	        };
-	        
-	        tablaModelo.addRow(datosFila);
-	    }
+//	    public void agregarResultadoFuerzaBruta(String tamanoGrilla, long tiempoEjec, int caminosExplorados) {
+//	        Object[] datosFila = {
+//	            tamanoGrilla,
+//	            tiempoEjec,
+//	            "N/A",
+//	            caminosExplorados,
+//	            "N/A",
+//	            0.0
+//	        };
+//	        
+//	        tablaModelo.addRow(datosFila);
+//	    }
 	    
 	    public void limpiarResultados() {
 	        tablaModelo.setRowCount(0);
@@ -375,9 +372,9 @@ public class PanelResultados extends JPanel implements Observer {
 	     
 	    }
 	    
-	    public void actualizarGrilla(Grilla nuevaGrilla) {
-	        this.grilla = nuevaGrilla;
-	    }
+//	    public void actualizarGrilla(Grilla nuevaGrilla) {
+//	        this.grilla = nuevaGrilla;
+//	    }
 	    
 		@Override
 		public void actualizar(CaminoValido cv) {
@@ -388,15 +385,15 @@ public class PanelResultados extends JPanel implements Observer {
 		    long tiempoSinPoda = cv.getTiempoTotal();
 		    long tiempoConPoda = cv.getTiempoTotalPoda();
 		    int caminosSinPoda = cv.getCaminosEncontrados();
-		    int caminosConPoda = cv.getCaminosEncontrados();
+		    int caminosConPoda = cv.getCaminosEncontradosPoda();
 		    int pEjecutadas = cv.getLlamadasRecursivas();
 		    
 		    agregarResultado(tamanioGrilla, tiempoSinPoda, tiempoConPoda, caminosSinPoda, caminosConPoda);
 		    actualizarPanelEstadisticas(pEjecutadas,tiempoConPoda, tiempoSinPoda);
 		    
-		    if (mostrarDetalles) {
+//		    if (mostrarDetalles) {
 	            mostrarUltimaEjecucion();
-	        }
+//	        }
 		    
 }
 }

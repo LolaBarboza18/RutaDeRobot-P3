@@ -6,6 +6,7 @@ import java.util.List;
 public class CaminoValido {
 	
 	private Grilla grilla;
+	private int caminosEncontradosPoda;
 	private int caminosEncontrados;
 	private int llamadasRecursivas;
 	private int llamadasRecursivasPoda;
@@ -18,9 +19,10 @@ public class CaminoValido {
 
 	
 	public  CaminoValido (Grilla g){
-		this.caminosEncontrados = 0;
-		this.llamadasRecursivas = 0;
-		this.llamadasRecursivasPoda = 0;
+//		this.caminosEncontrados = 0;
+//		this.caminosEncontradosPoda = 0;
+//		this.llamadasRecursivas = 0;
+//		this.llamadasRecursivasPoda = 0;
 		this.caminosValidos = new ArrayList<>();
 		this.grilla= g; 
 		this.n= g.getMatriz().length;
@@ -72,8 +74,8 @@ public class CaminoValido {
 	
 	public void encontrarCaminosConPoda() {
 		long inicio = System.nanoTime();
-		llamadasRecursivas = 0;
-		caminosEncontrados = 0;
+		llamadasRecursivasPoda = 0;
+		caminosEncontradosPoda = 0;
 		caminosValidos.clear();
 		
 		buscarConPoda(0, 0, 0, 0, new ArrayList<>());
@@ -98,7 +100,7 @@ public class CaminoValido {
 
 	private long calculoTiempo(long inicio) {
 		long fin = System.nanoTime();
-		long Total = (fin - inicio);
+		long Total = (fin - inicio)/1000000;
 		return Total;
 	}
 	
@@ -118,7 +120,7 @@ public class CaminoValido {
 		if (i == n - 1 && j == m - 1) {
 
 			if (suma == 0) {
-				caminosEncontrados++;
+				caminosEncontradosPoda++;
 				caminosValidos.add(new ArrayList<>(camino));
 			}
 			return;
@@ -167,11 +169,17 @@ public class CaminoValido {
 	public int getCaminosEncontrados() {
 		return this.caminosEncontrados;
 	}
+	public int getCaminosEncontradosPoda() {
+		return this.caminosEncontrados;
+	}
 	
 	public int getLlamadasRecursivas() {
 		return this.llamadasRecursivas;
 	}
 	
+	public int getLlamadasRecursivasPoda() {
+		return this.llamadasRecursivasPoda;
+	}
 	public long getTiempoTotal() {
 		return this.tiempoTotal;
 	}
