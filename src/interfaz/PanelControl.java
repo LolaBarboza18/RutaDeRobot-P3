@@ -68,6 +68,11 @@ public class PanelControl extends JPanel implements Observer{
 		generarGrillaAleatoria.setToolTipText("Generar una nueva grilla con dimensiones especificadas.");
 	        
 		mostrarCamino = new JCheckBox("Mostrar camino encontrado", true);
+		mostrarCamino.addActionListener(e -> {
+	        if (panelGrilla != null) {
+	            panelGrilla.setMostrarCamino(mostrarCamino.isSelected());
+	        }
+	    });
 		resultadosDetalles = new JCheckBox("Resultados detallados", false);
 
 		infoGrilla = new JLabel();
@@ -163,6 +168,7 @@ public class PanelControl extends JPanel implements Observer{
                 
                 if (panelGrilla != null) {
                     panelGrilla.actualizarGrilla(nuevaGrilla, caminoOptimo);
+                    panelGrilla.setMostrarCamino(mostrarCamino.isSelected());
                 }
                 
                 if (panelResultados != null) {
@@ -219,6 +225,9 @@ public class PanelControl extends JPanel implements Observer{
 
     	try {
     		caminoOptimo.ejecutarAmbos();
+    		if (panelGrilla != null) {
+                panelGrilla.setMostrarCamino(mostrarCamino.isSelected());
+            }
     	}catch (Exception ex) {
     		JOptionPane.showMessageDialog(this,
     	            "Error al ejecutar los algoritmos: " + ex.getMessage(),
@@ -264,6 +273,7 @@ public class PanelControl extends JPanel implements Observer{
             caminoOptimo.agregarObserver(panelResultados);
             if (panelGrilla != null) {
                 panelGrilla.actualizarGrilla(nuevaGrilla, caminoOptimo);
+                panelGrilla.setMostrarCamino(mostrarCamino.isSelected());
             }
             if (panelResultados != null) {
                 panelResultados.setGrilla(nuevaGrilla);

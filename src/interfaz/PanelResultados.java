@@ -224,7 +224,23 @@ public class PanelResultados extends JPanel implements Observer {
 	        
 	        limpiarTabla.addActionListener(e -> limpiarResultados());
 	        exportaResultados.addActionListener(e -> exportarResultados());
-	        mostrarChart.addActionListener(e -> mostrarChart());
+	        mostrarChart.addActionListener(e -> {
+	        	    String[] opciones = {"Gráfico de Barras", "Gráfico de Líneas"};
+	        	    int seleccion = JOptionPane.showOptionDialog(this,
+	        	        "Seleccione el tipo de gráfico a mostrar",
+	        	        "Tipo de Gráfico",
+	        	        JOptionPane.DEFAULT_OPTION,
+	        	        JOptionPane.QUESTION_MESSAGE,
+	        	        null,
+	        	        opciones,
+	        	        opciones[0]);
+
+	        	    if (seleccion == 0) {
+	        	        mostrarChart();
+	        	    } else if (seleccion == 1) {
+	        	        mostrarChartLineas();
+	        	    }
+	        });
 	    }
 	    
 	    private void mostrarDetallesDeFila(int fila) {
@@ -376,6 +392,52 @@ public class PanelResultados extends JPanel implements Observer {
 	        frame.pack();
 	        frame.setLocationRelativeTo(null);
 	        frame.setVisible(true);
+	    }
+	    
+	    public void mostrarChartLineas() {
+	    	  if (tablaModelo.getRowCount() == 0) {
+	    	        JOptionPane.showMessageDialog(this,
+	    	            "No hay datos para mostrar en el gráfico",
+	    	            "Sin datos", JOptionPane.WARNING_MESSAGE);
+	    	        return;
+	    	    }
+
+	    	    DefaultCategoryDataset dataset = new DefaultCategoryDataset();
+
+	    	    for (int i = 0; i < tablaModelo.getRowCount(); i++) {
+	    	        String grilla = (String) tablaModelo.getValueAt(i, 0);
+	    	        Long tiempoSinPoda = (Long) tablaModelo.getValueAt(i, 1);
+	    	        Long tiempoConPoda = (Long) tablaModelo.getValueAt(i, 2);
+
+	    	        dataset.addValue(tiempoSinPoda, "Sin Poda", grilla);
+	    	        dataset.addValue(tiempoConPoda, "Con Poda", grilla);
+	    	    }
+
+	    	    JFreeChart chart = ChartFactory.createLineChart(
+	    	        "Tendencia de Tiempos de Ejecución",  
+	    	        "Tamaño de Grilla",                   
+	    	        "Tiempo (ms)",                        
+	    	        dataset,
+	    	        PlotOrientation.VERTICAL,
+	    	        true,                                
+	    	        true,                                
+	    	        false                                
+	    	    );
+
+	    	    CategoryPlot plot = (CategoryPlot) chart.getPlot();
+	    	    plot.setBackgroundPaint(Color.WHITE);
+	    	    plot.setRangeGridlinePaint(Color.GRAY);
+	    	    plot.setDomainGridlinePaint(Color.GRAY);
+
+	    	    ChartPanel chartPanel = new ChartPanel(chart);
+	    	    chartPanel.setPreferredSize(new Dimension(800, 500));
+
+	    	    JFrame frame = new JFrame("Gráfico de Tendencias");
+	    	    frame.setDefaultCloseOperation(JFrame.DISPOSE_ON_CLOSE);
+	    	    frame.add(chartPanel);
+	    	    frame.pack();
+	    	    frame.setLocationRelativeTo(null);
+	    	    frame.setVisible(true);
 	    }
 	    
 	    //getters 
