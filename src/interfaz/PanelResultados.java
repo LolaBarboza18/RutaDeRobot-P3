@@ -21,6 +21,12 @@ import org.jfree.chart.plot.PlotOrientation;
 import org.jfree.chart.renderer.category.BarRenderer;
 import org.jfree.data.category.DefaultCategoryDataset;
 
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileWriter;
+import java.io.IOException;
+import javax.swing.filechooser.FileNameExtensionFilter;
+
 public class PanelResultados extends JPanel implements Observer {
 
 	/**
@@ -342,19 +348,88 @@ public class PanelResultados extends JPanel implements Observer {
 	       
 	    }
 	    
-	    private void exportarResultados() {
+	    public void exportarResultados() {
+	    	if (tablaModelo.getRowCount() == 0) {
+	            JOptionPane.showMessageDialog(this,
+	                "No hay datos para exportar",
+	                "Error",
+	                JOptionPane.WARNING_MESSAGE);
+	            return;
+	        }
+	    	
 	        JFileChooser fileChooser = new JFileChooser();
 	        fileChooser.setSelectedFile(new java.io.File("resultados_robot.csv"));
+	        fileChooser.setFileFilter(new FileNameExtensionFilter("Archivos CSV (*.csv)", "csv"));
 	        
 	        if (fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {
-	            // exportación a CSV
-	            JOptionPane.showMessageDialog(this, 
-	                "funcionalidad de exportación pendiente jeje",
-	                "Información", JOptionPane.INFORMATION_MESSAGE);
+	        	File file = fileChooser.getSelectedFile();
+	        	
+	        	if (!file.getName().toLowerCase().endsWith(".csv")) {
+	                file = new File(file.getParentFile(), file.getName() + ".csv");
+	            }
+	        	 
+	        	 try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
+	        		 
+	        		 writer.write("# Resultados de la ejecución del Robot");
+	                 writer.newLine();
+	                 
+	                 StringBuilder header = new StringBuilder();
+	                 for (int i = 0; i < tablaModelo.getColumnCount(); i++) {
+	                	 if (i > 0) header.append(",");
+	                	 header.append(escaparCampoCSV(tablaModelo.getColumnName(i)));
+	                 }
+	                 writer.write(header.toString());
+	                 writer.newLine();
+
+	                 for (int row = 0; row < tablaModelo.getRowCount(); row++) {
+	                	 StringBuilder line = new StringBuilder();
+	                	 for (int col = 0; col < tablaModelo.getColumnCount(); col++) {
+	                		 if (col > 0) line.append(", ");
+	                		 Object value = tablaModelo.getValueAt(row, col);
+	                		 line.append(escaparCampoCSV(value != null ? value.toString() : ""));
+	                	 }
+	                	 writer.write(line.toString());
+	                	 writer.newLine();
+	                 }
+
+	                 writer.newLine();
+	                 writer.write("# Estadísticas");
+	                 writer.newLine();
+	                 writer.write(escaparCampoCSV(testTotales.getText()));
+	                 writer.newLine();
+	                 writer.write(escaparCampoCSV(mejorTiempo.getText()));
+	                 writer.newLine();
+	                 writer.write(escaparCampoCSV(peorTiempo.getText()));
+	                 writer.newLine();
+	                 writer.write(escaparCampoCSV(tiempoPromedio.getText()));
+
+	                 JOptionPane.showMessageDialog(this,
+	                		 "Los resultados se han exportado exitosamente a:\n" + file.getAbsolutePath(),
+	                		 "Exportación exitosa",
+	                		 JOptionPane.INFORMATION_MESSAGE);
+
+	        	 } catch (IOException e) {
+	        		 JOptionPane.showMessageDialog(this,
+	        				 "Error al exportar los resultados: " + e.getMessage(),
+	        				 "Error de exportación",
+	        				 JOptionPane.ERROR_MESSAGE);
+	        	 }
 	        }
 	    }
-	    
-	    private void mostrarChart() {
+
+
+
+	    private String escaparCampoCSV(String campo) {
+	    	if (campo == null) {
+	    		return "";
+	    	}
+	    	if (campo.contains(",") || campo.contains("\"") || campo.contains("\n")) {
+	    		return "\"" + campo.replace("\"", "\"\"") + "\"";
+	    	}
+	    	return campo;
+	    }
+
+		private void mostrarChart() {
 	        if (tablaModelo.getRowCount() == 0) {
 	            JOptionPane.showMessageDialog(this,
 	                "No hay datos para mostrar en el gráfico",
