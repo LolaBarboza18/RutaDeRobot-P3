@@ -28,8 +28,8 @@ public class PanelControl extends JPanel implements Observer{
     private CaminoValido caminoOptimo;
 
 
-	public PanelControl(Grilla g, CaminoValido camino) {
-		initialize(g, camino);
+	public PanelControl() {
+		initialize();
 		panelLayout();
         setupEventHandlers();
 	}
@@ -42,16 +42,16 @@ public class PanelControl extends JPanel implements Observer{
 	        this.panelResultados = panel;
 	    }
 
-	private void initialize(Grilla g, CaminoValido camino) {
+	private void initialize() {
 		setBorder(BorderFactory.createTitledBorder(
 	            BorderFactory.createEtchedBorder(), 
 	            "Panel de Control", 
 	            TitledBorder.CENTER, 
 	            TitledBorder.TOP));
 		
-		this.grilla = g;
-		this.caminoOptimo = camino;
-	    caminoOptimo.agregarObserver(this);
+//		this.grilla = g;
+//		this.caminoOptimo = camino;
+//	    caminoOptimo.agregarObserver(this);
 
 		ejecutarAlgoritmos = new JButton("Ejecutar Algoritmos");
 		ejecutarAlgoritmos.setPreferredSize(new Dimension(300, 30));
@@ -173,6 +173,10 @@ public class PanelControl extends JPanel implements Observer{
                 Grilla nuevaGrilla = new Grilla(archivo);
                 this.grilla = nuevaGrilla;
                 this.caminoOptimo = new CaminoValido(nuevaGrilla);
+
+                panelResultados = new PanelResultados();
+
+
                 caminoOptimo.agregarObserver(panelGrilla);
                 caminoOptimo.agregarObserver(this);
                 caminoOptimo.agregarObserver(panelResultados);
@@ -281,6 +285,8 @@ public class PanelControl extends JPanel implements Observer{
             Grilla nuevaGrilla = new Grilla(filas, cols);
             this.grilla = nuevaGrilla;
             this.caminoOptimo = new CaminoValido(nuevaGrilla);
+            panelResultados = new PanelResultados();
+
             caminoOptimo.agregarObserver(panelGrilla);
             caminoOptimo.agregarObserver(this);
             caminoOptimo.agregarObserver(panelResultados);
@@ -311,10 +317,13 @@ public class PanelControl extends JPanel implements Observer{
     }
     
     public void actualizarInfoGrilla() {
-    	int filas= grilla.getMatriz().length;
-		int col= grilla.getMatriz()[0].length;
-        infoGrilla.setText(String.format("Grilla: %dx%d (%d celdas)", filas, col, filas * col));
-        
+    	if (grilla == null) {
+    		infoGrilla.setText(String.format("Aun no se ha cargado una grilla"));
+    	} else {
+	    	int filas= grilla.getMatriz().length;
+			int col= grilla.getMatriz()[0].length;
+	        infoGrilla.setText(String.format("Grilla: %dx%d (%d celdas)", filas, col, filas * col));
+    	} 
     }
     
     public void setEstadoEjecucion(String estado) {

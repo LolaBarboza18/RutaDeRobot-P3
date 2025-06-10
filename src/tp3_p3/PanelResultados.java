@@ -40,8 +40,15 @@ public class PanelResultados extends JPanel implements Observer {
 	 * @param camino 
 	 * @param g 
 	 */
-	public PanelResultados(Grilla g, CaminoValido camino) {
-		initialize(g, camino);
+    public void setGrilla (Grilla g) {
+    	this.grilla = g;
+    }
+    public void setCaminoOptimo(CaminoValido cv) {
+    	this.caminoOptimo= cv;
+    }
+    
+	public PanelResultados() {
+		initialize();
         panelLayout();
         setupEventHandlers();
 	}
@@ -49,7 +56,7 @@ public class PanelResultados extends JPanel implements Observer {
 	/**
 	 * Initialize the contents of the frame.
 	 */
-	private void initialize(Grilla g, CaminoValido camino) {
+	private void initialize() {
 		setBorder(BorderFactory.createTitledBorder(
 	            BorderFactory.createEtchedBorder(), 
 	            "Resultados", 
@@ -128,9 +135,9 @@ public class PanelResultados extends JPanel implements Observer {
 	        limpiarTabla.setPreferredSize(new Dimension(120, 30));
 	        
 	        pestañas = new JTabbedPane();
-	        grilla = g;
-			caminoOptimo = camino;
-		    caminoOptimo.agregarObserver(this); 
+//	        grilla = g;
+//			caminoOptimo = camino;
+//		    caminoOptimo.agregarObserver(this); 
 	}
 	
 	public void setMostrarDetalles(boolean mostrar) {

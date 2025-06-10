@@ -53,17 +53,18 @@ public class Vista extends JFrame {
         setLocationRelativeTo(null);
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		grilla = new PanelGrilla();
-		Integer[][] gr = {{-1, +1}};
-		g = new Grilla(gr);
+      panelResultados = new PanelResultados();
+//		Integer[][] gr = {{-1, +1}};
+//		g = new Grilla(gr);
 		
-		caminoOptimo = new CaminoValido(g);
-		grilla.actualizarGrilla (g, caminoOptimo);
-        panelDeControl = new PanelControl(g,caminoOptimo);
-        panelResultados = new PanelResultados(g,caminoOptimo);
+//		caminoOptimo = new CaminoValido(g);
+//		grilla.actualizarGrilla (g, caminoOptimo);
+        panelDeControl = new PanelControl();
+
         panelEstado = new PanelEstado();
-        caminoOptimo.agregarObserver(grilla);
-        caminoOptimo.agregarObserver(panelDeControl);
-        caminoOptimo.agregarObserver(panelResultados);
+//        caminoOptimo.agregarObserver(grilla);
+//        caminoOptimo.agregarObserver(panelDeControl);
+//        caminoOptimo.agregarObserver(panelResultados);
         principal = new JPanel(new BorderLayout());
         panelIzquierdo = new JPanel(new BorderLayout());
         panelDerecho = new JPanel(new BorderLayout());
@@ -92,10 +93,10 @@ public class Vista extends JFrame {
 
 	 private void pantallaLayout() {
 		 panelIzquierdo.add(grilla, BorderLayout.CENTER);
-		 panelDerecho.add(panelDeControl, BorderLayout.NORTH);
+
 		 panelDerecho.add(panelResultados, BorderLayout.CENTER);
 		 panelDerecho.add(panelEstado, BorderLayout.SOUTH);
-
+		 panelDerecho.add(panelDeControl, BorderLayout.NORTH);
 		 JSplitPane splitPanel = new JSplitPane(JSplitPane.HORIZONTAL_SPLIT, panelIzquierdo, panelDerecho);
 		 splitPanel.setDividerLocation(600);
 		 splitPanel.setResizeWeight(0.6);
