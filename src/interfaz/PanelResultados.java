@@ -79,10 +79,6 @@ public class PanelResultados extends JPanel implements Observer {
 	        };
 	        
 	        tablaModelo = new DefaultTableModel(nombresCols, 0) {
-				// DefaultTableModel: componente de Swing/WB que construye una tabla con
-				// la cant de strings pasados por parametros como columnas, filas en 0
-	        	// porque se van agregando con las ejecuciones
-	        	
 	            @Override
 	            public boolean isCellEditable(int f, int c) {
 	                return false; 
@@ -98,10 +94,6 @@ public class PanelResultados extends JPanel implements Observer {
                     default: return String.class;
 	                   
 	                }
-	                // isCellEditable lo tengo que settear en false, porque siempre devuelve true
-	                // y es para que se pueda editar la celda, lo cual no debería pasar
-	                // getColumnClass devuelve las superclases de los objetos en las celdas
-	                // ambos son métodos reservados de DefaultTableModel y JTable
 	            }
 	        };
 	        
@@ -111,8 +103,6 @@ public class PanelResultados extends JPanel implements Observer {
 	        resultados.getTableHeader().setReorderingAllowed(false);
 	        
 	        TableRowSorter<DefaultTableModel> orden = new TableRowSorter<>(tablaModelo);
-	        // TableRowSorter: método/implementación reservado de JTable para ordenar
-	        // los elementos de las columnas
 	        resultados.setRowSorter(orden);
 	        
 	        resultados.getColumn("Grilla").setPreferredWidth(80);
@@ -282,8 +272,8 @@ public class PanelResultados extends JPanel implements Observer {
 	    public void agregarResultado(String tamanoGrilla, long tiempoSinPoda, long tiempoConPoda, int caminosEncontrados , int LlamadasRecursivas, int LlamadasRecursivasConPoda) {
 
 	        double mejora = 0;
-	        if (tiempoSinPoda > 0) {
-	        	mejora = ((double)(tiempoSinPoda - tiempoConPoda) / tiempoSinPoda) * 100;
+	        if (LlamadasRecursivas > 0) {
+	        	mejora = ((double)(LlamadasRecursivas - LlamadasRecursivasConPoda) / LlamadasRecursivas) * 100;
 	        }
 	        
 	        Object[] datosFila = {
