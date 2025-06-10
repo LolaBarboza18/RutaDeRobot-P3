@@ -1,9 +1,14 @@
-package tp3_p3;
+package interfaz;
 
 import javax.swing.*;
 import javax.swing.border.TitledBorder;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableRowSorter;
+
+import tp3_p3.CaminoValido;
+import tp3_p3.Grilla;
+import tp3_p3.Observer;
+
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;

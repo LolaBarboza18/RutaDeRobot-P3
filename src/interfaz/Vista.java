@@ -1,6 +1,10 @@
-package tp3_p3;
+package interfaz;
 
 import javax.swing.*;
+
+import tp3_p3.CaminoValido;
+import tp3_p3.Grilla;
+
 import java.awt.*;
 import java.net.URL;
 
