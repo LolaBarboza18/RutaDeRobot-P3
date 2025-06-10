@@ -22,18 +22,22 @@ public class Grilla {
 	}
 	
 	public Grilla (int fila, int col) {
-		if ( fila <0 ||  col <0) {
-			throw new IllegalArgumentException("El numero de las filas y/o columnas deben ser mayores a 0");
-		}
-		this.matriz = new Integer [fila][col];
-		Random rand = new Random();
-		for (int f = 0; f < matriz.length; f++) {
-			for (int c = 0; c < matriz[0].length; c++) {
-				this.matriz[f][c]= rand.nextBoolean() ? 1 : -1 ;
+		try {
+			if ( fila <0 || col <0) {
+				throw new IllegalArgumentException("El numero de las filas y/o columnas deben ser mayores a 0");
 			}
+			this.matriz = new Integer [fila][col];
+			Random rand = new Random();
+			for (int f = 0; f < matriz.length; f++) {
+				for (int c = 0; c < matriz[0].length; c++) {
+					this.matriz[f][c]= rand.nextBoolean() ? 1 : -1 ;
+				}
+			}
+		} catch (NumberFormatException e) {
+			throw new NumberFormatException("Los valores ingresados deben ser números enteros");
 		}
 	}
-	
+
 	public Integer[][] getMatriz(){
 		return matriz.clone();
 	}
@@ -111,7 +115,7 @@ public class Grilla {
 
 	    } catch (IOException e) {
 	    	throw new IOException("Error al leer el archivo: " + e.getMessage());
-	    } catch (NumberFormatException e) {
+	    } catch (IllegalArgumentException e) {
 	        throw new IllegalArgumentException("Formato incorrecto en el archivo: " + e.getMessage());
 	    } 
 	}

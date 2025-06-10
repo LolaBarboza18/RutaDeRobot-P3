@@ -241,52 +241,78 @@ public class PanelControl extends JPanel implements Observer{
 	}
 
 	private void crearGrillaAleatoria() {
-		String filasStr = JOptionPane.showInputDialog(this, 
-				"Ingrese número de filas:", "Nueva Grilla", 
-				JOptionPane.QUESTION_MESSAGE);
-		if (filasStr == null) {
-			return;
-		}
-		int filas = Integer.parseInt(filasStr);
-
-
-		String colsStr = JOptionPane.showInputDialog(this, 
-				"Ingrese número de columnas:", "Nueva Grilla", 
-				JOptionPane.QUESTION_MESSAGE);
-
-		if (colsStr == null) {
-			return;
-		}
-
-		int cols = Integer.parseInt(colsStr);
-
 		try {
-			Grilla nuevaGrilla = new Grilla(filas, cols);
-			this.grilla = nuevaGrilla;
-			this.caminoOptimo = new CaminoValido(nuevaGrilla);
+	        String filasStr = JOptionPane.showInputDialog(this, 
+	                "Ingrese número de filas:", "Nueva Grilla", 
+	                JOptionPane.QUESTION_MESSAGE);
+	        if (filasStr == null) {
+	            return;
+	        }
+	        
+	        int filas;
+	        try {
+	            filas = Integer.parseInt(filasStr.trim());
+	        } catch (NumberFormatException e) {
+	            JOptionPane.showMessageDialog(this, 
+	                "El número de filas debe ser un número entero", 
+	                "Error", 
+	                JOptionPane.ERROR_MESSAGE);
+	            return;
+	        }
 
-			panelResultados.setCaminoOptimo(caminoOptimo);
+	        String colsStr = JOptionPane.showInputDialog(this, 
+	                "Ingrese número de columnas:", "Nueva Grilla", 
+	                JOptionPane.QUESTION_MESSAGE);
+	        if (colsStr == null) {
+	            return;
+	        }
 
-			caminoOptimo.agregarObserver(panelGrilla);
-			caminoOptimo.agregarObserver(this);
-			caminoOptimo.agregarObserver(panelResultados);
-			if (panelGrilla != null) {
-				panelGrilla.actualizarGrilla(nuevaGrilla, caminoOptimo);
-				panelGrilla.setMostrarCamino(mostrarCamino.isSelected());
-			}
-			if (panelResultados != null) {
-				panelResultados.setGrilla(nuevaGrilla);
-			}
+	        int cols;
+	        try {
+	            cols = Integer.parseInt(colsStr.trim());
+	        } catch (NumberFormatException e) {
+	            JOptionPane.showMessageDialog(this, 
+	                "El número de columnas debe ser un número entero", 
+	                "Error", 
+	                JOptionPane.ERROR_MESSAGE);
+	            return;
+	        }
 
-			actualizarInfoGrilla();
-			if (panelEstado != null) {
-				panelEstado.setEstatus("Nueva grilla aleatoria creada");
-			}
+	        try {
+	            Grilla nuevaGrilla = new Grilla(filas, cols);
+	            this.grilla = nuevaGrilla;
+	            this.caminoOptimo = new CaminoValido(nuevaGrilla);
 
-		} catch (IllegalArgumentException e) {
-			JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+	            panelResultados.setCaminoOptimo(caminoOptimo);
+	            caminoOptimo.agregarObserver(panelGrilla);
+	            caminoOptimo.agregarObserver(this);
+	            caminoOptimo.agregarObserver(panelResultados);
+	            
+	            if (panelGrilla != null) {
+	                panelGrilla.actualizarGrilla(nuevaGrilla, caminoOptimo);
+	                panelGrilla.setMostrarCamino(mostrarCamino.isSelected());
+	            }
+	            if (panelResultados != null) {
+	                panelResultados.setGrilla(nuevaGrilla);
+	            }
 
-		}
+	            actualizarInfoGrilla();
+	            if (panelEstado != null) {
+	                panelEstado.setEstatus("Nueva grilla aleatoria creada");
+	            }
+
+	        } catch (IllegalArgumentException e) {
+	            JOptionPane.showMessageDialog(this, 
+	                e.getMessage(), 
+	                "Error", 
+	                JOptionPane.ERROR_MESSAGE);
+	        }
+	    } catch (Exception e) {
+	        JOptionPane.showMessageDialog(this, 
+	            "Error inesperado: " + e.getMessage(), 
+	            "Error", 
+	            JOptionPane.ERROR_MESSAGE);
+	    }
 	}
 
 	public void actualizarInfoGrilla() {
