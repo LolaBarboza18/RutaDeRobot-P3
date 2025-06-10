@@ -14,6 +14,7 @@ public class CaminoValido {
 	private int m;
 	private long tiempoTotal;
 	private long tiempoTotalPoda;
+	private long tiempoTotalSinPoda;
 	private ArrayList <Observer> observers;
 
 	
@@ -38,7 +39,7 @@ public class CaminoValido {
 		caminosValidos.clear();
 		
 		buscarSinPoda(0, 0, 0, new ArrayList<>());
-		tiempoTotal= calculoTiempo(inicio);
+		tiempoTotalSinPoda= calculoTiempo(inicio);
 		verificacionDeBusqueda();	
 
 	} 
@@ -81,7 +82,7 @@ public class CaminoValido {
 		long inicio = System.nanoTime();
 		encontrarCaminosSinPoda();
 		encontrarCaminosConPoda();
-	    tiempoTotal = calculoTiempo(inicio);
+		tiempoTotal = calculoTiempo(inicio);
 	    avisarObserver();           //  Solo aca se usa el Observer
 	}
 	
@@ -178,6 +179,9 @@ public class CaminoValido {
 	}
 	public long getTiempoTotalPoda() {
 		return this.tiempoTotalPoda;
+	}
+	public long getTiempoTotalSinPoda() {
+		return this.tiempoTotalSinPoda;
 	}
 
 	
