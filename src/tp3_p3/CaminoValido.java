@@ -40,7 +40,7 @@ public class CaminoValido {
 		buscarSinPoda(0, 0, 0, new ArrayList<>());
 		tiempoTotal= calculoTiempo(inicio);
 		verificacionDeBusqueda();	
-		avisarObserver();
+
 	} 
 	
 	private void buscarSinPoda(int i, int j, int suma, List<int[]> camino) {
@@ -74,9 +74,17 @@ public class CaminoValido {
 		buscarConPoda(0, 0, 0, 0, new ArrayList<>());
 		tiempoTotalPoda= calculoTiempo(inicio);		
 		verificacionDeBusqueda();	
-		avisarObserver();
+
 	}
 
+	public void ejecutarAmbos() {
+		long inicio = System.nanoTime();
+		encontrarCaminosSinPoda();
+		encontrarCaminosConPoda();
+	    tiempoTotal = calculoTiempo(inicio);
+	    avisarObserver();           //  Solo aca se usa el Observer
+	}
+	
 	private void verificacionDeBusqueda() {
 		if (caminosEncontrados == 0) {
 			throw new IllegalArgumentException("No se ha podido encontrar un camino.");
