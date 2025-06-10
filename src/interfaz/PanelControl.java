@@ -254,15 +254,15 @@ public class PanelControl extends JPanel implements Observer{
     	if (filasStr == null) {
     		return;
     	}
-    	try {
+//    	try {
             int filas = Integer.parseInt(filasStr);
-            if (filas <= 0) {
-                JOptionPane.showMessageDialog(this,
-                    "El número de filas debe ser mayor a 0",
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE);
-                return;
-            }
+//            if (filas <= 0) {
+//                JOptionPane.showMessageDialog(this,
+//                    "El número de filas debe ser mayor a 0",
+//                    "Error",
+//                    JOptionPane.ERROR_MESSAGE);
+//                return;
+//            }
             
             String colsStr = JOptionPane.showInputDialog(this, 
                     "Ingrese número de columnas:", "Nueva Grilla", 
@@ -273,14 +273,14 @@ public class PanelControl extends JPanel implements Observer{
             }
             
             int cols = Integer.parseInt(colsStr);
-            if (cols <= 0) {
-                JOptionPane.showMessageDialog(this,
-                    "El número de columnas debe ser mayor a 0",
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE);
-                return;
-            }
-            
+//            if (cols <= 0) {
+//                JOptionPane.showMessageDialog(this,
+//                    "El número de columnas debe ser mayor a 0",
+//                    "Error",
+//                    JOptionPane.ERROR_MESSAGE);
+//                return;
+//            }
+            try {
             Grilla nuevaGrilla = new Grilla(filas, cols);
             this.grilla = nuevaGrilla;
             this.caminoOptimo = new CaminoValido(nuevaGrilla);
@@ -302,11 +302,9 @@ public class PanelControl extends JPanel implements Observer{
                 panelEstado.setEstatus("Nueva grilla aleatoria creada");
             }
 
-        } catch (NumberFormatException e) {
-            JOptionPane.showMessageDialog(this,
-                "Por favor ingrese números válidos",
-                "Error",
-                JOptionPane.ERROR_MESSAGE);
+        } catch (IllegalArgumentException e) {
+        	JOptionPane.showMessageDialog(this, e.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+
         }
     }
 

@@ -22,6 +22,9 @@ public class Grilla {
 	}
 	
 	public Grilla (int fila, int col) {
+		if ( fila <0 ||  col <0 ) {
+			throw new IllegalArgumentException("El numero de las filas y/o columnas deben ser mayores a 0");
+		}
 		this.matriz = new Integer [fila][col];
 		Random rand = new Random();
 		for (int f = 0; f < matriz.length; f++) {
