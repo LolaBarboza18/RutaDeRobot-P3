@@ -213,8 +213,6 @@ public class PanelControl extends JPanel implements Observer{
     private void setupEventHandlers() {
     	ejecutarAlgoritmos.addActionListener(e -> {
     		ejecutarAlgoritmos();
-            panelEstado.setEstatus("Ejecutando fuerza bruta...");
-            
         });
         
         limpiarResultados.addActionListener(e -> {
@@ -240,6 +238,8 @@ public class PanelControl extends JPanel implements Observer{
     	setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
     	ejecutarAlgoritmos.setEnabled(false);
 
+    	panelEstado.setEstatus("Ejecutando algoritmos de fuerza bruta...");
+    	 
     	try {
     		caminoOptimo.ejecutarAmbos();
     		if (panelGrilla != null) {
@@ -332,13 +332,17 @@ public class PanelControl extends JPanel implements Observer{
 	@Override
 	public void actualizar() {
 		if (caminoOptimo.getCaminosEncontrados()>0) {
-		caminoValido.setText("Estado: Camino válido encontrado");
-    	caminoValido.setForeground(new Color(0, 120, 0));
+			caminoValido.setText("Estado: Camino válido encontrado");
+			caminoValido.setForeground(new Color(0, 120, 0));
+			if (panelEstado != null) {
+	            panelEstado.setEstatus("Algoritmo ejecutado - Se encontraron " + 
+	                                 caminoOptimo.getCaminosEncontrados() + " caminos válidos");
+	        }
 		} else{ 
 			caminoValido.setText("Estado: No se encontró camino válido");
 			caminoValido.setForeground(Color.RED);
 		}
-		
+
 	}
 	
 	public void actualizarGrilla(Grilla nuevaGrilla) {
