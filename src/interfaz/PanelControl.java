@@ -8,14 +8,10 @@ import logica.Grilla;
 import logica.Observer;
 
 import java.awt.*;
-import java.awt.event.ActionListener;
-import java.io.IOException;
 
 public class PanelControl extends JPanel implements Observer{
 
 	private JButton ejecutarAlgoritmos;
-	private JSpinner numeroEjecuciones;
-    private JLabel labelEjecuciones;
     private JButton limpiarResultados;
     private JButton cargarGrilla;
     private JButton generarGrillaAleatoria;
@@ -59,11 +55,6 @@ public class PanelControl extends JPanel implements Observer{
 		ejecutarAlgoritmos = new JButton("Ejecutar Algoritmos");
 		ejecutarAlgoritmos.setPreferredSize(new Dimension(300, 30));
 		ejecutarAlgoritmos.setToolTipText("Ejecuta el algoritmo de fuerza bruta con y sin poda.");
-		
-        labelEjecuciones = new JLabel("Número de ejecuciones:");
-        SpinnerNumberModel spinnerModel = new SpinnerNumberModel(1, 1, 100, 1);
-        numeroEjecuciones = new JSpinner(spinnerModel);
-        numeroEjecuciones.setPreferredSize(new Dimension(40, 25));
 
 		limpiarResultados = new JButton("Limpiar Resultados");
 		limpiarResultados.setPreferredSize(new Dimension(180, 30));
@@ -110,9 +101,6 @@ public class PanelControl extends JPanel implements Observer{
         
         JPanel panelPrincipal = new JPanel(new GridBagLayout());
         GridBagConstraints gbc = new GridBagConstraints();
-        // GridBagConstraints: sirve para manejar características de los componentes
-        // que estén siendo mostrados en pantalla con GridBagLayout, un tipo de Layout
-        // como BoxLayout, BorderLayout, etc
         gbc.insets = new Insets(5, 5, 5, 5);
         gbc.fill = GridBagConstraints.HORIZONTAL;
         
@@ -130,12 +118,6 @@ public class PanelControl extends JPanel implements Observer{
         gbc.gridx = 0; gbc.gridy = 2; gbc.gridwidth = 2;
         panelPrincipal.add(new JSeparator(), gbc);
         
-        gbc.gridwidth = 1;
-        gbc.gridx = 0; gbc.gridy = 4;
-        panelPrincipal.add(labelEjecuciones, gbc);
-        gbc.gridx = 1; gbc.gridy = 4;
-        panelPrincipal.add(numeroEjecuciones, gbc);
-        
         gbc.gridwidth = 2;
         gbc.gridx = 0; gbc.gridy = 3;
         panelPrincipal.add(ejecutarAlgoritmos, gbc);
@@ -146,11 +128,7 @@ public class PanelControl extends JPanel implements Observer{
         gbc.gridwidth = 0;
         gbc.gridy = 6;
         panelPrincipal.add(limpiarResultados, gbc);
-        
-        // todos los gbc.metodos son reservados de la clase GridBagContraints
-        // esto es de AWT para interfaz grafica java, ahora asumo que también
-        // hay algo similar en WB/Swing, después lo combiaré o lo dejo así y ya fue xd
-        
+   
         add(panelPrincipal, BorderLayout.CENTER);
     }
     
@@ -210,18 +188,15 @@ public class PanelControl extends JPanel implements Observer{
     }
     
     private void setupEventHandlers() {
-        // pendiente
-        
     	ejecutarAlgoritmos.addActionListener(e -> {
-            //setBotones(false); 		//ESTO ES PARA QUE SE HABILITE SIEMPRE
-    		int numEjecuciones = (Integer) numeroEjecuciones.getValue();
-    		ejecutarMultiplesVeces(numEjecuciones);
+    		ejecutarAlgoritmos();
             panelEstado.setEstatus("Ejecutando fuerza bruta...");
             
         });
         
         limpiarResultados.addActionListener(e -> {
             caminoValido.setText("Estado: Sin ejecutar");
+            panelGrilla.limpiarCamino();
             if (panelEstado != null) {
                 panelEstado.setEstatus("Resultados limpiados");
             }
@@ -230,18 +205,16 @@ public class PanelControl extends JPanel implements Observer{
         generarGrillaAleatoria.addActionListener(e -> crearGrillaAleatoria());
     }
     
-    private void ejecutarMultiplesVeces(int numEjecuciones) {
+    private void ejecutarAlgoritmos() {
     	setCursor(Cursor.getPredefinedCursor(Cursor.WAIT_CURSOR));
     	ejecutarAlgoritmos.setEnabled(false);
 
-    	for (int i = 0; i < numEjecuciones; i++) {
-    		try {
+    	try {
     		caminoOptimo.ejecutarAmbos();
-    		}catch (IllegalArgumentException ex) {
-    			JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
-    		}
+    	}catch (IllegalArgumentException ex) {
+    		JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
     	}
-
+    
     	ejecutarAlgoritmos.setEnabled(true);
     	setCursor(Cursor.getDefaultCursor());
     }

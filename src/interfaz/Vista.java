@@ -20,8 +20,6 @@ public class Vista extends JFrame {
     private JPanel panelIzquierdo;
     private JPanel panelDerecho;
     
-//    private Grilla g;
-//    private CaminoValido caminoOptimo;
 	/**
 	 * Launch the application.
 	 */
