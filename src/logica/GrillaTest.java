@@ -22,6 +22,11 @@ public class GrillaTest {
         assertTrue(verificarContenido(matriz));
     }
     
+    @Test (expected =Exception.class)
+	 public void archivoInvalido() throws IllegalArgumentException, IOException {
+		 Grilla grilla = new Grilla("grilla.txt");
+	 }
+    
     @Test
     public void ConstructorAleatorioTest() {
         int filas = 5;
@@ -47,6 +52,10 @@ public class GrillaTest {
         assertTrue(verificarContenido(matriz));
     }
 	
+	 @Test (expected = IllegalArgumentException.class)
+	 public void parametrosInvalidos() {
+		 Grilla grilla = new Grilla(-1,10);
+	 }
 	
 	@Test
     public void DarElementoTest() {
