@@ -28,6 +28,19 @@ public class GrillaSolucion {
 	public boolean esPaso(int f, int c) {
 		return solucion [f][c];
 	}
+	
+	
+	public boolean[][] getSolucion() {
+	    return solucion;
+	}
+
+	public void pasarASiguienteSolucion() {
+	    nroSolucion++;
+	    if (nroSolucion >= camino.getCaminosEncontrados()) {
+	        nroSolucion = 0; // vuelve a la primera 
+	    }
+	    crearSolucion(); // actualiza matriz 
+	}
 
 
 }
