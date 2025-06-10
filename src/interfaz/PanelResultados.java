@@ -23,6 +23,11 @@ import org.jfree.data.category.DefaultCategoryDataset;
 
 public class PanelResultados extends JPanel implements Observer {
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	
 	private JTable resultados;
     private DefaultTableModel tablaModelo;
     private JScrollPane tablaScroll;
@@ -87,7 +92,12 @@ public class PanelResultados extends JPanel implements Observer {
 	        };
 	        
 	        tablaModelo = new DefaultTableModel(nombresCols, 0) {
-	            @Override
+	            /**
+				 * 
+				 */
+				private static final long serialVersionUID = 1L;
+
+				@Override
 	            public boolean isCellEditable(int f, int c) {
 	                return false; 
 	            }

@@ -11,11 +11,14 @@ import logica.Grilla;
 import logica.GrillaSolucion;
 import logica.Observer;
 
-import java.util.List;
-
 public class PanelGrilla extends JPanel implements Observer {
 
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	
 	private CaminoValido camino;
 	private Integer[][] matrizGrilla;
 	private int filas;
@@ -209,11 +212,8 @@ public class PanelGrilla extends JPanel implements Observer {
 	    }
 		} 
 	    
-	    
-	    
 	    public void setCamino(CaminoValido cv) {
 	        this.camino = cv;
-
 	    }
 	    
 	    public void limpiarCamino() {

@@ -10,7 +10,12 @@ import java.net.URL;
 
 public class Vista extends JFrame {
 	
-    private JMenuBar menu;
+    /**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	
+	private JMenuBar menu;
     private PanelGrilla grilla;
     private PanelControl panelDeControl;
     private PanelResultados panelResultados;

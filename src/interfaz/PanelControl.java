@@ -12,6 +12,11 @@ import java.io.IOException;
 
 public class PanelControl extends JPanel implements Observer{
 
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	
 	private JButton ejecutarAlgoritmos;
     private JButton limpiarResultados;
     private JButton cargarGrilla;
@@ -242,9 +247,9 @@ public class PanelControl extends JPanel implements Observer{
             }
     	}catch (Exception ex) {
     		JOptionPane.showMessageDialog(this,
-    	            "Error al ejecutar los algoritmos: " + ex.getMessage(),
-    	            "Error",
-    	            JOptionPane.ERROR_MESSAGE);
+    	            "Algoritmos ejecutados: " + ex.getMessage(),
+    	            "Resultado inesperado de algoritmo",
+    	            JOptionPane.WARNING_MESSAGE);
     	        panelEstado.setEstatus("Error: " + ex.getMessage());
     	}
     
@@ -341,16 +346,6 @@ public class PanelControl extends JPanel implements Observer{
 		 actualizarInfoGrilla();
 		
 	}
-
-    //getters 
-    public boolean estaActivadoMostrarCamino() {
-        return mostrarCamino.isSelected();
-    }
-    
-    public boolean estaActivadoResultadosDetallados() {
-        return resultadosDetalles.isSelected();
-    }
- 
 
     
 }
