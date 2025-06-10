@@ -2,8 +2,6 @@ package interfaz;
 
 import javax.swing.*;
 
-//import logica.CaminoValido;
-//import logica.Grilla;
 
 import java.awt.*;
 import java.net.URL;
@@ -25,18 +23,6 @@ public class Vista extends JFrame {
 	/**
 	 * Launch the application.
 	 */
-//	public static void main(String[] args) {
-//		EventQueue.invokeLater(new Runnable() {
-//			public void run() {
-//				try {
-//					Vista window = new Vista();
-//					window.setVisible(true);
-//				} catch (Exception e) {
-//					e.printStackTrace();
-//				}
-//			}
-//		});
-//	}
 
 	/**
 	 * Create the application.

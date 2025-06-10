@@ -105,10 +105,8 @@ public class CaminoValido {
 		pasos++;
 		int pasosRestantes = (n + m - 1) - pasos;
 
-		// Poda 1: la suma se fue de rango
 		if (Math.abs(suma) > pasosRestantes) return;
 
-		// Poda 2: paridad incompatible
 		if ((pasosRestantes + suma) % 2 != 0) return;
 
 		if (i == n - 1 && j == m - 1) {
@@ -164,9 +162,7 @@ public class CaminoValido {
 	public int getCaminosEncontrados() {
 		return this.caminosEncontrados;
 	}
-	public int getCaminosEncontradosPoda() {
-		return this.caminosEncontrados;
-	}
+
 	
 	public int getLlamadasRecursivas() {
 		return this.llamadasRecursivas;

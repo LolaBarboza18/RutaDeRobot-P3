@@ -81,8 +81,8 @@ public class PanelResultados extends JPanel implements Observer {
 				"Sin Podas (ms)", 
 				"Con Podas (ms)", 
 				"Caminos encontrados Con y Sin Podas", 
-				"Llamados recursivos",
-				"Llamados recursivos con poda",
+				"Recursion sin poda",
+				"Recursion con poda",
 				"Mejora (%)"
 		};
 
@@ -120,8 +120,8 @@ public class PanelResultados extends JPanel implements Observer {
 		resultados.getColumn("Con Podas (ms)").setPreferredWidth(100);
 
 		resultados.getColumn("Caminos encontrados Con y Sin Podas").setPreferredWidth(120);
-		resultados.getColumn("Llamados recursivos").setPreferredWidth(120);
-		resultados.getColumn("Llamados recursivos con poda").setPreferredWidth(120);
+		resultados.getColumn("Recursion sin poda").setPreferredWidth(120);
+		resultados.getColumn("Recursion con poda").setPreferredWidth(120);
 
 		resultados.getColumn("Mejora (%)").setPreferredWidth(80);
 
@@ -527,7 +527,7 @@ public class PanelResultados extends JPanel implements Observer {
 		long tiempoSinPoda = caminoOptimo.getTiempoTotal();
 		long tiempoConPoda = caminoOptimo.getTiempoTotalPoda();
 
-		int caminosEntontados = caminoOptimo.getCaminosEncontradosPoda();
+		int caminosEntontados = caminoOptimo.getCaminosEncontrados();
 		int llamadasRecursivas = caminoOptimo.getLlamadasRecursivas();
 		int llamadasRecursivasPoda = caminoOptimo.getLlamadasRecursivasPoda();
 

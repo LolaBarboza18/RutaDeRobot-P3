@@ -170,24 +170,7 @@ public class PanelControl extends JPanel implements Observer{
 
 			try {
 				Grilla nuevaGrilla = new Grilla(archivo);
-				this.grilla = nuevaGrilla;
-				this.caminoOptimo = new CaminoValido(nuevaGrilla);
-
-				panelResultados.setCaminoOptimo(caminoOptimo);
-				caminoOptimo.agregarObserver(panelGrilla);
-				caminoOptimo.agregarObserver(this);
-				caminoOptimo.agregarObserver(panelResultados);
-
-
-				if (panelGrilla != null) {
-					panelGrilla.actualizarGrilla(nuevaGrilla, caminoOptimo);
-					panelGrilla.setMostrarCamino(mostrarCamino.isSelected());
-				}
-
-				if (panelResultados != null) {
-					panelResultados.setGrilla(nuevaGrilla);
-				}
-				actualizarInfoGrilla();
+				iniciarCaminoOptimo(nuevaGrilla);
 				panelEstado.setEstatus("Archivo cargado exitosamente: " + archivo);
 			} catch (IllegalArgumentException e) {
 				JOptionPane.showMessageDialog(this,
@@ -280,23 +263,7 @@ public class PanelControl extends JPanel implements Observer{
 
 	        try {
 	            Grilla nuevaGrilla = new Grilla(filas, cols);
-	            this.grilla = nuevaGrilla;
-	            this.caminoOptimo = new CaminoValido(nuevaGrilla);
-
-	            panelResultados.setCaminoOptimo(caminoOptimo);
-	            caminoOptimo.agregarObserver(panelGrilla);
-	            caminoOptimo.agregarObserver(this);
-	            caminoOptimo.agregarObserver(panelResultados);
-	            
-	            if (panelGrilla != null) {
-	                panelGrilla.actualizarGrilla(nuevaGrilla, caminoOptimo);
-	                panelGrilla.setMostrarCamino(mostrarCamino.isSelected());
-	            }
-	            if (panelResultados != null) {
-	                panelResultados.setGrilla(nuevaGrilla);
-	            }
-
-	            actualizarInfoGrilla();
+	            iniciarCaminoOptimo(nuevaGrilla);
 	            if (panelEstado != null) {
 	                panelEstado.setEstatus("Nueva grilla aleatoria creada");
 	            }
@@ -313,6 +280,26 @@ public class PanelControl extends JPanel implements Observer{
 	            "Error", 
 	            JOptionPane.ERROR_MESSAGE);
 	    }
+	}
+
+	private void iniciarCaminoOptimo(Grilla nuevaGrilla) {
+		this.grilla = nuevaGrilla;
+		this.caminoOptimo = new CaminoValido(nuevaGrilla);
+
+		panelResultados.setCaminoOptimo(caminoOptimo);
+		caminoOptimo.agregarObserver(panelGrilla);
+		caminoOptimo.agregarObserver(this);
+		caminoOptimo.agregarObserver(panelResultados);
+		
+		if (panelGrilla != null) {
+		    panelGrilla.actualizarGrilla(nuevaGrilla, caminoOptimo);
+		    panelGrilla.setMostrarCamino(mostrarCamino.isSelected());
+		}
+		if (panelResultados != null) {
+		    panelResultados.setGrilla(nuevaGrilla);
+		}
+
+		actualizarInfoGrilla();
 	}
 
 	public void actualizarInfoGrilla() {
