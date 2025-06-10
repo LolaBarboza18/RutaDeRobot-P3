@@ -47,7 +47,7 @@ public class CaminoValido {
 		System.out.println("Encontrar caminos sin poda: Resultados");
 		verificacionDeBusqueda();	
 		System.out.println("El tiempo  total fue de " + tiempoTotal + " nanosegundos");
-		avisarObserver();
+		//avisarObserver();
 	} 
 	
 	private void buscarSinPoda(int i, int j, int suma, List<int[]> camino) {
@@ -84,9 +84,17 @@ public class CaminoValido {
 		
 		verificacionDeBusqueda();	
 		System.out.println("El tiempo  total fue de " + tiempoTotalPoda + " nanosegundos");
-		avisarObserver();
+		//avisarObserver();
 	}
 
+	public void ejecutarAmbos() {
+		long inicio = System.nanoTime();
+		encontrarCaminosSinPoda();
+		encontrarCaminosConPoda();
+	    tiempoTotal = calculoTiempo(inicio);
+	    avisarObserver();           //  Solo aca se usa el Observer
+	}
+	
 	private void verificacionDeBusqueda() {
 		if (caminosEncontrados == 0) {
 			throw new IllegalArgumentException("No se ha podido encontrar un camino.");

@@ -237,8 +237,9 @@ public class PanelControl extends JPanel implements Observer{
 
     	for (int i = 0; i < numEjecuciones; i++) {
 
-    		caminoOptimo.encontrarCaminosSinPoda();
-    		caminoOptimo.encontrarCaminosConPoda();
+    		caminoOptimo.ejecutarAmbos();
+//    		caminoOptimo.encontrarCaminosSinPoda();
+//    		caminoOptimo.encontrarCaminosConPoda();
     	}
 
     	ejecutarAlgoritmos.setEnabled(true);
