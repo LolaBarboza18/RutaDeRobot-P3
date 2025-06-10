@@ -150,7 +150,6 @@ public class CaminoValido {
 			throw new IllegalArgumentException("No se ha podido encontrar un camino por lo que no hay una solucion valida");
 		}
 		else {
-			
 			GrillaSolucion g = new GrillaSolucion(this, grilla);
 			return g;
 		}

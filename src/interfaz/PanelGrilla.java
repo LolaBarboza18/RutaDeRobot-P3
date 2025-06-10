@@ -208,7 +208,7 @@ public class PanelGrilla extends JPanel implements Observer {
 	    }
 	    
 	    public void limpiarCamino() {
-	        this.camino = null;
+	        this.solucion = null;
 	        repaint();
 	    }
 
