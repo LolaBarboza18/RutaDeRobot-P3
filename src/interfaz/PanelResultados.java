@@ -265,10 +265,8 @@ public class PanelResultados extends JPanel implements Observer {
 	            Long tiempoSinPoda = (Long) tablaModelo.getValueAt(modelRow, 1);
 	            Long tiempoConPoda = (Long) tablaModelo.getValueAt(modelRow, 2);
 
-	            Integer LlamadasRecursivasPoda = (Integer) tablaModelo.getValueAt(modelRow, 3);
+	            Integer LlamadasRecursivasPoda = (Integer) tablaModelo.getValueAt(modelRow, 5);
 	            Integer LlamadasRecursivas = (Integer) tablaModelo.getValueAt(modelRow, 4);
-	            Integer caminosEncontrados = (Integer) tablaModelo.getValueAt(modelRow, 5);
-
 	            Integer caminosRecursivos = (Integer) tablaModelo.getValueAt(modelRow, 3);
 
 
@@ -277,9 +275,9 @@ public class PanelResultados extends JPanel implements Observer {
 	            detallesTexto.append(String.format("Tamaño de grilla: %s\n", tamanoGrilla));
 	            detallesTexto.append(String.format("Tiempo sin poda: %d ms\n", tiempoSinPoda));
 	            detallesTexto.append(String.format("Tiempo con poda: %d ms\n", tiempoConPoda));
-	            detallesTexto.append(String.format("LLamadas recursivas sin poda %d\n", LlamadasRecursivas));
-	            detallesTexto.append(String.format("LLamadas recursivas con poda %d\n", LlamadasRecursivasPoda));
-	            detallesTexto.append(String.format("Caminos encontrados: %d\n", caminosEncontrados));
+	            detallesTexto.append(String.format("LLamadas recursivas sin poda: %d\n", LlamadasRecursivas));
+	            detallesTexto.append(String.format("LLamadas recursivas con poda: %d\n", LlamadasRecursivasPoda));
+	            detallesTexto.append(String.format("Caminos encontrados: %d\n", caminosRecursivos));
 	            detallesTexto.append(String.format("Mejora: %.2f%%\n\n", mejora));
 	            
 	            if (tiempoSinPoda > 0 && tiempoConPoda > 0) {
