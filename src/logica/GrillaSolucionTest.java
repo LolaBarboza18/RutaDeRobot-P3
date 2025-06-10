@@ -3,14 +3,8 @@ package logica;
 
 import static org.junit.Assert.*;
 
-import java.util.ArrayList;
-
 import org.junit.Before;
 import org.junit.Test;
-
-import logica.CaminoValido;
-import logica.Grilla;
-import logica.GrillaSolucion;
 
 public class GrillaSolucionTest {
 
