@@ -41,7 +41,7 @@ public class Menu {
 	 * Create the application.
 	 */
 	public Menu() {
-		menuImagen = new ImageIcon(getClass().getResource("/robotSimpatico.png")).getImage();
+		menuImagen = new ImageIcon(getClass().getResource("/Optimización de Ruta de Robot.png")).getImage();
 
 		initialize();
 	}
