@@ -4,6 +4,7 @@ import javax.swing.*;
 import javax.swing.border.TitledBorder;
 import java.awt.*;
 import java.awt.event.ActionListener;
+import java.io.IOException;
 
 public class PanelControl extends JPanel implements Observer{
 
@@ -48,10 +49,7 @@ public class PanelControl extends JPanel implements Observer{
 	            "Panel de Control", 
 	            TitledBorder.CENTER, 
 	            TitledBorder.TOP));
-		
-//		this.grilla = g;
-//		this.caminoOptimo = camino;
-//	    caminoOptimo.agregarObserver(this);
+
 
 		ejecutarAlgoritmos = new JButton("Ejecutar Algoritmos");
 		ejecutarAlgoritmos.setPreferredSize(new Dimension(300, 30));
@@ -187,10 +185,6 @@ public class PanelControl extends JPanel implements Observer{
                 if (panelResultados != null) {
                     panelResultados.setGrilla(nuevaGrilla);
                 }
-                // visualizacion debug
-                System.out.println("Grilla cargada correctamente:");
-                System.out.println("Dimensiones: " + nuevaGrilla.getMatriz().length + "x" + nuevaGrilla.getMatriz()[0].length);
-                
                 actualizarInfoGrilla();
                 panelEstado.setEstatus("Archivo cargado exitosamente: " + archivo);
             } catch (Exception e) {
@@ -236,10 +230,11 @@ public class PanelControl extends JPanel implements Observer{
     	ejecutarAlgoritmos.setEnabled(false);
 
     	for (int i = 0; i < numEjecuciones; i++) {
-
+    		try {
     		caminoOptimo.ejecutarAmbos();
-//    		caminoOptimo.encontrarCaminosSinPoda();
-//    		caminoOptimo.encontrarCaminosConPoda();
+    		}catch (IllegalArgumentException ex) {
+    			JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+    		}
     	}
 
     	ejecutarAlgoritmos.setEnabled(true);
@@ -332,7 +327,7 @@ public class PanelControl extends JPanel implements Observer{
     
 	@Override
 	public void actualizar(CaminoValido cv) {
-		if (cv.getCaminosEncontrados()>0) {
+		if (caminoOptimo.getCaminosEncontrados()>0) {
 		caminoValido.setText("Estado: Camino válido encontrado");
     	caminoValido.setForeground(new Color(0, 120, 0));
 		} else{ 

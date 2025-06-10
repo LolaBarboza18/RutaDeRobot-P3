@@ -67,7 +67,9 @@ public class PanelResultados extends JPanel implements Observer {
 		            "Grilla", 
 		            "Sin Podas (ms)", 
 		            "Con Podas (ms)", 
-		            "Llamadas Recursivas Con y Sin Podas", 
+		            "Recursion Con Podas", 
+		            "Recursion Sin Podas",
+		            "Caminos encontrados",
 		            "Mejora (%)"
 	        };
 	        
@@ -111,8 +113,9 @@ public class PanelResultados extends JPanel implements Observer {
 	        resultados.getColumn("Grilla").setPreferredWidth(80);
 	        resultados.getColumn("Sin Podas (ms)").setPreferredWidth(100);
 	        resultados.getColumn("Con Podas (ms)").setPreferredWidth(100);
-	        resultados.getColumn("Llamadas Recursivas Con y Sin Podas").setPreferredWidth(120);
-	        //resultados.getColumn("Caminos Con Podas").setPreferredWidth(120);
+	        resultados.getColumn("Recursion Con Podas").setPreferredWidth(120); // corregido
+	        resultados.getColumn("Recursion Sin Podas").setPreferredWidth(120); // corregido
+	        resultados.getColumn("Caminos encontrados").setPreferredWidth(120); // corregido
 	        resultados.getColumn("Mejora (%)").setPreferredWidth(80);
 	        
 	        tablaScroll = new JScrollPane(resultados);
@@ -230,24 +233,26 @@ public class PanelResultados extends JPanel implements Observer {
 	            String tamanoGrilla = (String) tablaModelo.getValueAt(modelRow, 0);
 	            Long tiempoSinPoda = (Long) tablaModelo.getValueAt(modelRow, 1);
 	            Long tiempoConPoda = (Long) tablaModelo.getValueAt(modelRow, 2);
-	            Integer caminosRecursivos = (Integer) tablaModelo.getValueAt(modelRow, 3);
-	            //Integer caminosConPoda = (Integer) tablaModelo.getValueAt(modelRow, 4);
-	            Double mejora  = (Double) tablaModelo.getValueAt(modelRow, 4);
+	            Integer LlamadasRecursivasPoda = (Integer) tablaModelo.getValueAt(modelRow, 3);
+	            Integer LlamadasRecursivas = (Integer) tablaModelo.getValueAt(modelRow, 4);
+	            Integer caminosEncontrados = (Integer) tablaModelo.getValueAt(modelRow, 5);
+	            Double mejora  = (Double) tablaModelo.getValueAt(modelRow, 6);
 	            
 	            detallesTexto.append(String.format("Tamaño de grilla: %s\n", tamanoGrilla));
 	            detallesTexto.append(String.format("Tiempo sin poda: %d ms\n", tiempoSinPoda));
 	            detallesTexto.append(String.format("Tiempo con poda: %d ms\n", tiempoConPoda));
-	            detallesTexto.append(String.format("Caminos explorados con y sin poda: %d\n", caminosRecursivos));
-	            //detallesTexto.append(String.format("Caminos explorados con poda: %d\n", caminosConPoda));
+	            detallesTexto.append(String.format("LLamadas recursivas sin poda %d\n", LlamadasRecursivas));
+	            detallesTexto.append(String.format("LLamadas recursivas con poda %d\n", LlamadasRecursivasPoda));
+	            detallesTexto.append(String.format("Caminos encontrados: %d\n", caminosEncontrados));
 	            detallesTexto.append(String.format("Mejora: %.2f%%\n\n", mejora));
 	            
 	            if (tiempoSinPoda > 0 && tiempoConPoda > 0) {
 	                double aceleracion = (double) tiempoSinPoda / tiempoConPoda;
 	                detallesTexto.append(String.format("Aceleración: %.2fx\n", aceleracion));
 	                
-	                int caminosReducidos = caminosRecursivos - caminosRecursivos;
-	                double reduccion = ((double) caminosReducidos / caminosRecursivos) * 100;
-	                detallesTexto.append(String.format("Reducción de caminos explorados: %.2f%%\n", reduccion));
+	                int LlamadasReducidas = LlamadasRecursivasPoda - LlamadasRecursivas;
+	                double reduccion = ((double) LlamadasReducidas / LlamadasRecursivas) * 100;
+	                detallesTexto.append(String.format("Reducción de llamadas recursivas: %.2f%%\n", reduccion));
 	            }
 	            
 	            detalles.setText(detallesTexto.toString());
@@ -261,7 +266,7 @@ public class PanelResultados extends JPanel implements Observer {
 	        }
 	    }
 	    
-	    public void agregarResultado(String tamanoGrilla, long tiempoSinPoda, long tiempoConPoda, int LlamadasRecursivas) {
+	    public void agregarResultado(String tamanoGrilla, long tiempoSinPoda, long tiempoConPoda, int LlamadasRecursivasPoda, int llamadasRecursivas, int caminosEncotrados) {
 	        double mejora = 0;
 	        if (tiempoSinPoda > 0) {
 	        	mejora = ((double)(tiempoSinPoda - tiempoConPoda) / tiempoSinPoda) * 100;
@@ -271,26 +276,16 @@ public class PanelResultados extends JPanel implements Observer {
 	            tamanoGrilla,
 	            tiempoSinPoda,
 	            tiempoConPoda,
-	            LlamadasRecursivas,
+	            LlamadasRecursivasPoda,
+	            llamadasRecursivas,
+	            caminosEncotrados,
 	            mejora
 	        };
 	        
 	        tablaModelo.addRow(datosFila);
 
 	    }
-	    
-//	    public void agregarResultadoFuerzaBruta(String tamanoGrilla, long tiempoEjec, int caminosExplorados) {
-//	        Object[] datosFila = {
-//	            tamanoGrilla,
-//	            tiempoEjec,
-//	            "N/A",
-//	            caminosExplorados,
-//	            "N/A",
-//	            0.0
-//	        };
-//	        
-//	        tablaModelo.addRow(datosFila);
-//	    }
+
 	    
 	    public void limpiarResultados() {
 	        tablaModelo.setRowCount(0);
@@ -356,7 +351,7 @@ public class PanelResultados extends JPanel implements Observer {
 
 	    
 	    
-	    private void actualizarPanelEstadisticas(int pEjecutadas, long tPoda, long tSpoda) {
+	    private void actualizarPanelEstadisticas( long tPoda, long tSpoda) {
 
 	    	int contFila = tablaModelo.getRowCount();
 	        
@@ -381,11 +376,11 @@ public class PanelResultados extends JPanel implements Observer {
 
 		    long tiempoSinPoda = cv.getTiempoTotal();
 		    long tiempoConPoda = cv.getTiempoTotalPoda();
-		    int caminosRecursivos = cv.getCaminosEncontradosPoda();
-		    int pEjecutadas = cv.getLlamadasRecursivas();
-		    
-		    agregarResultado(tamanioGrilla, tiempoSinPoda, tiempoConPoda, caminosRecursivos);
-		    actualizarPanelEstadisticas(pEjecutadas,tiempoConPoda, tiempoSinPoda);
+		    int caminosRecursivos = cv.getCaminosEncontrados();
+		    int llamadasRecursivasPoda = cv.getLlamadasRecursivasPoda();
+		    int llamadasRecursivas = cv.getLlamadasRecursivas();		    
+		    agregarResultado(tamanioGrilla, tiempoSinPoda, tiempoConPoda, llamadasRecursivasPoda, llamadasRecursivas, caminosRecursivos);
+		    actualizarPanelEstadisticas(tiempoConPoda, tiempoSinPoda);
 	        mostrarUltimaEjecucion();
 
 		    

@@ -14,11 +14,11 @@ public class PanelGrilla extends JPanel implements Observer {
 	private Integer[][] matrizGrilla;
 	private int filas;
 	private int columnas;
-	private List<Point> caminoActual;
+//	private List<Point> caminoActual;
 	private Graphics2D g2d;
 
 	private int tamanoCelda = 40;
-	private boolean mostrarCamino = false;
+//	private boolean mostrarCamino = false;
 	private GrillaSolucion solucion;
 
 	/**
@@ -27,8 +27,7 @@ public class PanelGrilla extends JPanel implements Observer {
 	
 	public PanelGrilla() {
 		initialize();
-//      dibujarGrillaDefault();
-//		ya no se inicializa la grilla acá, es null hasta que se cargue
+
 	}
 
 	/**
@@ -80,10 +79,7 @@ public class PanelGrilla extends JPanel implements Observer {
 	        int comienzoX = (getWidth() - columnas * tamanoCelda) / 2;
 	        int comienzoY = (getHeight() - filas * tamanoCelda) / 2 + 10;
 	        
-	        if (mostrarCamino && caminoActual != null) {
-	            dibujarCamino(g2d, comienzoX, comienzoY);
-	        }
-	        
+
 	        dibujarGrilla(g2d, comienzoX, comienzoY);
 	        
 	        dibujarPosicionesComienzoFin(g2d, comienzoX, comienzoY);
@@ -146,55 +142,18 @@ public class PanelGrilla extends JPanel implements Observer {
 	        g2d.drawString("FIN", finX + 5, finY - 5);
 	    }
 	    
-	    private void dibujarCamino(Graphics2D g2d, int stX, int stY) {
-	        if (caminoActual.size() < 2) {
-	        	return;
-	        }
-	        
-	        g2d.setColor(new Color(255, 165, 0, 128));
-	        g2d.setStroke(new BasicStroke(tamanoCelda / 4, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND));
-	        
-	        for (int i = 0; i < caminoActual.size() - 1; i++) {
-	            Point p1 = caminoActual.get(i);
-	            Point p2 = caminoActual.get(i + 1);
-	            
-	            int x1 = stX + p1.y * tamanoCelda + tamanoCelda / 2;
-	            int y1 = stY + p1.x * tamanoCelda + tamanoCelda / 2;
-	            int x2 = stX + p2.y * tamanoCelda + tamanoCelda / 2;
-	            int y2 = stY + p2.x * tamanoCelda + tamanoCelda / 2;
-	            
-	            g2d.drawLine(x1, y1, x2, y2);
-	        }
-	        
-	        g2d.setColor(Color.ORANGE);
-	        for (Point p : caminoActual) {
-	            int x = stX + p.y * tamanoCelda + tamanoCelda / 2 - 3;
-	            int y = stY + p.x * tamanoCelda + tamanoCelda / 2 - 3;
-	            g2d.fillOval(x, y, 6, 6);
-	        }
-	    }
+
 
 	    public void actualizarGrilla(Grilla grilla, CaminoValido cv) {
 	    	if (grilla != null) {
 	    		this.camino = cv;
-//	            this.grilla = grilla;
+	    		this.solucion = null;
+
 	            this.matrizGrilla = grilla.getMatriz();
 	            if (this.matrizGrilla != null) {
 	                this.filas = matrizGrilla.length;
 	                this.columnas = matrizGrilla[0].length;
-	                
-	                // visualizacion debug
-	                System.out.println("Actualizando grilla:");
-	                System.out.println("Filas: " + filas);
-	                System.out.println("Columnas: " + columnas);
-	                System.out.println("Tamaño celda: " + tamanoCelda);
-	                for (int i = 0; i < filas; i++) {
-	                    for (int j = 0; j < columnas; j++) {
-	                        System.out.print(matrizGrilla[i][j] + " ");
-	                    }
-	                    System.out.println();
-	                }
-	                
+	               
 	                calculoTamanoCelda();
 	                invalidate();
 	                revalidate();
@@ -219,7 +178,7 @@ public class PanelGrilla extends JPanel implements Observer {
 	    
 	    
 	    public void actualizar(CaminoValido cv) {
-	    	solucion = cv.darSolucion(1);
+	    	solucion = camino.darSolucion();
 	    	repaint();
 	    }
 
@@ -229,43 +188,38 @@ public class PanelGrilla extends JPanel implements Observer {
 				return;
 			}else{
 				
-				int comienzoX = (getWidth() - columnas * tamanoCelda) / 2;
-			
-	        int comienzoY = (getHeight() - filas * tamanoCelda) / 2 + 10;
-	        for (int i = 0; i < filas; i++) {
-	            for (int j = 0; j < columnas; j++) {
-	                int x = comienzoX + j * tamanoCelda;
-	                int y = comienzoY + i * tamanoCelda;
-	                
-	                if (solucion.esPaso(i,j)) {
-	                
-	                pintarCelda(g2d, i, j, x, y, Color.ORANGE);
-	            }
-	            else{
-	            	pintarCelda(g2d, i, j, x, y, Color.WHITE);
-	            }
+					int comienzoX = (getWidth() - columnas * tamanoCelda) / 2;
+				
+		        int comienzoY = (getHeight() - filas * tamanoCelda) / 2 + 10;
+		        for (int i = 0; i < filas; i++) {
+		            for (int j = 0; j < columnas; j++) {
+		                int x = comienzoX + j * tamanoCelda;
+		                int y = comienzoY + i * tamanoCelda;
+		                
+		                if (solucion.esPaso(i,j)) {
+		                
+		                pintarCelda(g2d, i, j, x, y, Color.ORANGE);
+		            }
+		            else{
+		            	pintarCelda(g2d, i, j, x, y, Color.WHITE);
+		            }
 	        }}
 	    }
 		} 
 	    
 	    
 	    
-	    public void setCamino(List<Point> camino) {
-	        this.caminoActual = camino;
-	        // (camino != null && !camino.isEmpty());
-	        repaint();
+	    public void setCamino(CaminoValido cv) {
+	        this.camino = cv;
+
 	    }
 	    
 	    public void limpiarCamino() {
-	        this.caminoActual = null;
-	        this.mostrarCamino = false;
+	        this.camino = null;
+//	        this.mostrarCamino = false;
 	        repaint();
 	    }
-	    
-	    public void colorearCamino(List<Point> camino) {
-	        setCamino(camino);
-	    }
-	    
+
 	    // getters
 	    public Integer[][] getGrilla() {
 	        return matrizGrilla;

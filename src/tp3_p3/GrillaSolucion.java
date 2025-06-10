@@ -23,12 +23,6 @@ public class GrillaSolucion {
 		 for (int[] est : estaciones) {
 			 solucion[est[0]][est[1]]= true;			
 		}
-		 avisarObserver();
-	}
-
-	private void avisarObserver() {
-		// TODO Auto-generated method stub
-		
 	}
 	
 	public boolean esPaso(int f, int c) {
