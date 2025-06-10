@@ -1,7 +1,12 @@
-package tp3_p3;
+package interfaz;
 
 import javax.swing.*;
 import javax.swing.border.TitledBorder;
+
+import tp3_p3.CaminoValido;
+import tp3_p3.Grilla;
+import tp3_p3.Observer;
+
 import java.awt.*;
 import java.awt.event.ActionListener;
 import java.io.IOException;

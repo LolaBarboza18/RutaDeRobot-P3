@@ -1,10 +1,16 @@
-package tp3_p3;
+package interfaz;
 
 import java.awt.event.ComponentAdapter;
 import java.awt.event.ComponentEvent;
 import javax.swing.*;
 import java.awt.*;
 import javax.swing.border.TitledBorder;
+
+import tp3_p3.CaminoValido;
+import tp3_p3.Grilla;
+import tp3_p3.GrillaSolucion;
+import tp3_p3.Observer;
+
 import java.util.List;
 
 public class PanelGrilla extends JPanel implements Observer {
