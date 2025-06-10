@@ -57,7 +57,7 @@ public class Grilla {
 	
 	
 	
-	public Grilla(String nombreDeArchivo) {
+	public Grilla(String nombreDeArchivo) throws IOException, IllegalArgumentException {
 	    try (BufferedReader reader = new BufferedReader(
 	            new InputStreamReader(new FileInputStream(nombreDeArchivo), StandardCharsets.UTF_8))) {
 	        
@@ -110,9 +110,9 @@ public class Grilla {
 
 
 	    } catch (IOException e) {
-	        System.err.println("Error al leer el archivo: " + e.getMessage());
+	    	throw new IOException("Error al leer el archivo: " + e.getMessage());
 	    } catch (NumberFormatException e) {
-	        System.err.println("Formato incorrecto en el archivo: " + e.getMessage());
+	        throw new IllegalArgumentException("Formato incorrecto en el archivo: " + e.getMessage());
 	    } 
 	}
 

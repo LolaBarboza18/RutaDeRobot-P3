@@ -2,12 +2,14 @@ package logica;
 
 import static org.junit.Assert.*;
 
+import java.io.IOException;
+
 import org.junit.Test;
 
 public class GrillaTest {
 
     @Test
-    public void CargaGrillaArchivoTest() {      
+    public void CargaGrillaArchivoTest() throws IllegalArgumentException, IOException {      
         // Crear instancia de Grilla cargando desde archivo
         Grilla grilla = new Grilla("grilla 3x8.txt");
         

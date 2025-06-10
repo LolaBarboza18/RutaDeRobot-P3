@@ -8,6 +8,7 @@ import logica.Grilla;
 import logica.Observer;
 
 import java.awt.*;
+import java.io.IOException;
 
 public class PanelControl extends JPanel implements Observer{
 
@@ -176,11 +177,22 @@ public class PanelControl extends JPanel implements Observer{
                 }
                 actualizarInfoGrilla();
                 panelEstado.setEstatus("Archivo cargado exitosamente: " + archivo);
+            } catch (IllegalArgumentException e) {
+            	 JOptionPane.showMessageDialog(this,
+                         "El archivo tiene un formato inválido.\n" + e.getMessage(), "Error",
+                         JOptionPane.ERROR_MESSAGE);
+                panelEstado.setEstatus("Error: Formato de archivo inválido");
+            } catch (IOException e) {
+            	 JOptionPane.showMessageDialog(this,
+            			 "No se pudo leer el archivo:\n" + e.getMessage(), "Error",
+                         JOptionPane.ERROR_MESSAGE);
+                panelEstado.setEstatus("Error: No se pudo leer el archivo");
             } catch (Exception e) {
-                JOptionPane.showMessageDialog(this,
-                    "Error al cargar el archivo: " + e.getMessage(),
-                    "Error",
-                    JOptionPane.ERROR_MESSAGE);
+            	 JOptionPane.showMessageDialog(this,
+                         "Error al cargar el archivo: " + e.getMessage(),
+                         "Error",
+                         JOptionPane.ERROR_MESSAGE);
+                panelEstado.setEstatus("Error: " + e.getMessage());
             }
         }
     }
