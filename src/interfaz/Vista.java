@@ -1,10 +1,8 @@
 package interfaz;
 
 import javax.swing.*;
-
-
 import java.awt.*;
-import java.net.URL;
+
 
 public class Vista extends JFrame {
 
@@ -49,15 +47,6 @@ public class Vista extends JFrame {
 		principal = new JPanel(new BorderLayout());
 		panelIzquierdo = new JPanel(new BorderLayout());
 		panelDerecho = new JPanel(new BorderLayout());
-		try {
-			URL iconURL = getClass().getResource("/robotSimpatico.png");
-			if (iconURL != null) {
-				ImageIcon img = new ImageIcon(iconURL);
-				setIconImage(img.getImage());
-			}
-		} catch (Exception e) {
-			System.err.println("Error cargando el ícono: " + e.getMessage());
-		}
 
 	}
 

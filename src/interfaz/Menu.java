@@ -7,7 +7,6 @@ import java.awt.Graphics;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.Image;
-
 import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -15,11 +14,11 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 
 
-
-public class Menu {
+public class Menu extends JFrame {
 
 	private JFrame frame;
 	private Image menuImagen;
+	private Image icono;
 
 	/**
 	 * Launch the application.
@@ -42,6 +41,7 @@ public class Menu {
 	 */
 	public Menu() {
 		menuImagen = new ImageIcon(getClass().getResource("/Optimización de Ruta de Robot.png")).getImage();
+		icono = new ImageIcon(getClass().getResource("/robotSimpatico.png")).getImage();
 
 		initialize();
 	}
@@ -51,7 +51,9 @@ public class Menu {
 		frame.setSize(1200,800);
 		frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
 		frame.setTitle("Optimización de Ruta de Robot");
-
+		frame.setIconImage(icono);
+			
+		
 		JPanel fondo = agregarFondo(menuImagen);
 
 		JPanel panel = new JPanel(new GridLayout(4, 1, 10, 10)); 
